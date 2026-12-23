@@ -347,7 +347,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#0a8
 /* ===== /KEY SHEET ===== */
 
 /* ===== SEARCH STUDIO ===== */
-#v-users .card,#v-users .srch,#v-users .empty,#v-referrals .card,#v-referrals .empty{display:none!important}
+/* bugfix: users/referrals content visible */
 #ab-sx .sx-bar{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:0 16px;height:54px;margin-bottom:12px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 #ab-sx .sx-bar svg{width:20px;height:20px;flex:none;fill:none;stroke:rgba(235,235,245,.55);stroke-width:2;stroke-linecap:round}
 #ab-sx #sx-q{flex:1;min-width:0;background:none!important;border:none!important;box-shadow:none!important;padding:0!important;height:100%!important;color:#fff!important;font-size:17px!important;outline:none!important}
@@ -566,7 +566,7 @@ const rows=K.rows.filter(r=>!K.q||r.key.includes(K.q));
 if(!K.rows.length){el.innerHTML='<div class="card empty"><b>Wali key ma jiraan</b>Samee kii ugu horreeyay kor ku yaal.</div>';return}
 if(!rows.length){el.innerHTML='<div class="card empty"><b>Waxba lama helin</b>Isku day raadin kale.</div>';return}
 el.innerHTML=rows.map(r=>{const s=st(r);
-return '<div class="card kc"><div class="kk">'+esc(r.key)+'</div><div class="km"><span class="bd '+s+'">'+s+'</span><span>'+(r.expires_at?new Date(r.expires_at).toLocaleDateString([],{day:"numeric",month:"short",year:"numeric"}):"Weligeed")+'</span><span>'+r.device_limit+' aalad</span></div>'
+return '<div class="card kc"><div class="kk">'+esc(r.key)+'</div><div class="km"><span class="bd '+s+'">'+s+'</span><span>'+(r.expires_at?new Date(r.expires_at).toLocaleDateString([],{day:"numeric",month:"short",year:"numeric"}):"Lifetime")+'</span><span>'+r.device_limit+' device(s)</span></div>'
 +'<div class="ka"><button data-a="copy" data-id="'+r.id+'">Copy</button><button data-a="toggle" data-id="'+r.id+'">'+(r.status==="active"?"Deactivate":"Activate")+'</button><button class="dg" data-a="del" data-id="'+r.id+'">Delete</button></div></div>'}).join("")}
 async function act(a,id){const r=K.rows.find(x=>x.id===id);if(!r)return;
 if(a==="copy")return copyKey(r.key);
@@ -591,7 +591,7 @@ async function loadKeys(){$("k-list").innerHTML='<div class="card empty">Loading
 try{const x=await api("/license_keys?select=*&order=created_at.desc&limit=500");if(!x.ok)throw 0;K.rows=await x.json();renderKeys()}
 catch(e){if(!(e&&e.message==="auth"))$("k-list").innerHTML='<div class="card empty"><b>Khalad</b>Keys lama soo qaadin.</div>'}}
 $("v-keys").innerHTML='<div class="card"><h3 style="margin:0 0 14px">Generate keys</h3><div class="fg">'
-+'<label>Muddo<input type="hidden" id="k-days" value="30"><button type="button" class="sel" id="k-dbtn"><span id="k-dtxt">30 maalmood</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></label>'
++'<label>Muddo<input type="hidden" id="k-days" value="30"><button type="button" class="sel" id="k-dbtn"><span id="k-dtxt">30 days</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></label>'
 +'<label>Aaladaha (devices)<input id="k-dev" type="number" min="1" max="100" value="1"></label>'
 +'<label>Tirada<input id="k-qty" type="number" min="1" max="50" value="1"></label></div>'
 +'<button class="pbtn" id="k-gen">Generate</button></div>'
@@ -601,7 +601,7 @@ s.innerHTML='<div class="sh"><div class="g"><div class="t">'+esc(title)+'</div>'
 s.classList.add("on");requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("show")));
 const done=v=>{s.classList.remove("show");setTimeout(()=>s.classList.remove("on"),380);res(v)};
 s.onclick=e=>{const b=e.target.closest("button");if(b)done(b.classList.contains("cl")?null:b.dataset.v);else if(e.target===s)done(null)}})}
-const DUR=[["0","Weligeed"],["1","1 maalin"],["7","7 maalmood"],["30","30 maalmood"],["90","90 maalmood"],["365","1 sano"]];
+const DUR=[["0","Lifetime"],["1","1 day"],["7","7 days"],["30","30 days"],["90","90 days"],["365","1 year"]];
 $("k-dbtn").onclick=async()=>{const v=await pick("Muddo",DUR,$("k-days").value);
 if(v!==null){$("k-days").value=v;$("k-dtxt").textContent=DUR.find(x=>x[0]===v)[1]}};
 $("k-gen").onclick=genKeys;
@@ -893,7 +893,7 @@ const EX={
 "Key la tirtiray":"Key deleted","Referral code la tirtiray":"Referral code deleted","Key lama siin":"No key assigned",
 "Wali user ma jiro":"No users yet","Waxba lama helin":"Nothing found","Isku day raadin kale.":"Try a different search.",
 "Qaybtan waa la dhisayaa tallaabada xigta.":"Coming soon.","Waa la soo rarayaa...":"Loading...","Data lama helin.":"Couldn't load data.",
-"Midna ma dhacayo":"None expiring","Keys guud":"Total keys","Aan la siin":"Unassigned","Referral la isticmaalay":"Referrals used",
+"Midna ma dhacayo":"None expiring","Keys guud":"Total keys","Aan la siin":"Not assigned","Referral la isticmaalay":"Referrals used",
 "Hawlaha 7 maalmood":"Activity, last 7 days","Keys dhacaya 7 maalmood gudahood":"Keys expiring within 7 days",
 "hadda":"just now",
 "Akoonka":"Account","Magaca isticmaalaha":"Username","Beddel password":"Change password","Password cusub":"New password","Ku celi password-ka":"Confirm password","Cusboonaysii":"Update",
@@ -1196,7 +1196,7 @@ function draw(){
  for(i=0;i<5;i++){
   var y=T+(B-T)*i/4;
   g+='<line x1="'+L+'" x2="'+(W-R+6)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.07)"/>';
-  if(i==0||i==2||i==4)g+='<text x="'+(W-2)+'" y="'+(y+4)+'" text-anchor="end" fill="rgba(235,235,245,.35)" font-size="11">'+Math.round(mx*(1-i/4))+'</text>';
+  if(i==0||i==2||i==4)g+='<text x="'+(W-2)+'" y="'+(y+4)+'" text-anchor="end" fill="rgba(235,235,245,.35)" font-size="11">'+fmt(mx*(1-i/4))+'</text>';
  }
  var d=curve(pc,T,B),e=pc[N-1];
  var svg='<svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="abg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+g+
@@ -1275,7 +1275,7 @@ function build(sm,key,days,dev){
  return r}
 function done(){close();try{refresh()}catch(e){}}
 function custom(){
- var s=sheet('<h3>Custom key</h3><p>Qor key-ga aad rabto.</p><label>Key</label><input id="kx-k" placeholder="ABDI-VIP-0001" autocapitalize="characters" autocomplete="off"><label>Duration</label><select id="kx-d"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">365 days</option></select><label>Devices</label><input id="kx-v" type="number" min="1" value="1"><div class="kx-e"></div><button class="kx-b" id="kx-go">Create key</button><button class="kx-b x" id="kx-no">Cancel</button>');
+ var s=sheet('<h3>Custom key</h3><p>Qor key-ga aad rabto.</p><label>Key</label><input id="kx-k" placeholder="ABDI-VIP-0001" autocapitalize="characters" autocomplete="off"><label>Duration</label><select id="kx-d"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option><option value="0">Lifetime</option></select><label>Devices</label><input id="kx-v" type="number" min="1" value="1"><div class="kx-e"></div><button class="kx-b" id="kx-go">Create key</button><button class="kx-b x" id="kx-no">Cancel</button>');
  var inp=s.querySelector("#kx-k");
  inp.addEventListener("input",function(){inp.value=inp.value.toUpperCase().replace(/[^A-Z0-9\-_]/g,"")});
  s.querySelector("#kx-no").onclick=close;
@@ -1430,7 +1430,7 @@ async function ext(key,days){
   var cur=ex(r,f)||0,nd=new Date(Math.max(Date.now(),cur)+days*864e5);
   var val=String(r[f]).length===10?nd.toISOString().slice(0,10):nd.toISOString(),b={};b[f]=val;
   var res=await api("/license_keys?key=eq."+encodeURIComponent(key),{method:"PATCH",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(b)});
-  if(res.ok){r[f]=val;T("+"+days+" maalmood");render();try{refresh()}catch(e){}}
+  if(res.ok){r[f]=val;T("+"+days+" days");render();try{refresh()}catch(e){}}
   else T("Khalad "+res.status)
  }catch(e){T("Khalad")}
  busy=false}
@@ -1502,7 +1502,7 @@ async function ext(r,EF,days){
   var cur=r[EF]?new Date(r[EF]).getTime():0,nd=new Date(Math.max(Date.now(),cur)+days*864e5);
   var val=String(r[EF]||"").length===10?nd.toISOString().slice(0,10):nd.toISOString(),b={};b[EF]=val;
   var res=await api("/license_keys?key=eq."+encodeURIComponent(r.key),{method:"PATCH",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(b)});
-  if(res.ok){r[EF]=val;T("+"+days+" maalmood");render(r);try{refresh()}catch(e){}}else T("Khalad "+res.status)
+  if(res.ok){r[EF]=val;T("+"+days+" days");render(r);try{refresh()}catch(e){}}else T("Khalad "+res.status)
  }catch(e){T("Khalad")}
  busy=false}
 function keyOf(card){
@@ -1564,10 +1564,10 @@ function draw(){
    else if(s[0]==="off"){col="#8e8e93";lab="Disabled"}
    else if(s[1])lab="Active \u00b7 "+Math.max(0,Math.ceil((s[1]-now)/864e5))+"d left";
    if(r.assigned_to)lab+=" \u00b7 "+r.assigned_to;
-   h+='<div class="sx-r" data-k="'+esc(r.key)+'"><div class="sx-i">'+KSV+'</div><div class="sx-m"><b class="mono">'+esc(r.key)+'</b><span>'+esc(lab)+'</span></div><span class="sx-dot" style="background:'+col+'"></span></div>'});
+   h+='<div class="sx-r" data-k="'+esc(r.key)+'"><div class="sx-i">'+KSV+'</div><div class="sx-m"><b class="mono">••••'+esc(String(r.key).slice(-4))+'</b><span>'+esc(lab)+'</span></div><span class="sx-dot" style="background:'+col+'"></span></div>'});
   h+='</div>';
-  if(ks.length>30)h+='<div class="sx-em" style="padding:0 0 20px">+'+(ks.length-30)+' more, raadi si aad u yaraysato</div>'}
- if(!us.length&&!ks.length)h='<div class="sx-em">Wax lama helin</div>';
+  if(ks.length>30)h+='<div class="sx-em" style="padding:0 0 20px">+'+(ks.length-30)+' more, search to narrow</div>'}
+ if(!us.length&&!ks.length)h='<div class="sx-em">Nothing found</div>';
  box.innerHTML=h}
 async function load(){
  try{
@@ -1579,14 +1579,14 @@ function toggleUser(name){
  var v=document.getElementById("v-users");if(!v)return;
  var els=v.querySelectorAll("*"),card=null,i;
  for(i=0;i<els.length;i++){var e=els[i];if(!e.children.length&&e.textContent.trim()===name&&!e.closest("#ab-sx")){card=e.closest(".card")||e.parentNode.parentNode;break}}
- if(!card){T("Sug in yar, Users waa la rarayaa");return}
+ if(!card){T("Wait, users are loading");return}
  var bs=card.querySelectorAll("button"),b=null;
  for(i=0;i<bs.length;i++){if(/^(ban|unban)$/i.test(bs[i].textContent.trim())){b=bs[i];break}}
- if(!b){T("Badhan lama helin");return}
+ if(!b){T("Button not found");return}
  b.click();setTimeout(function(){lt=0;load()},1600)}
 function mkSearch(v){
  var c=document.createElement("div");c.id="ab-sx";
- c.innerHTML='<div class="sx-bar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sx-q" type="text" placeholder="Search keys or users" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="sx-x">\u00d7</button></div><div class="sx-ch"><button data-f="all" class="on">All</button><button data-f="live">Active</button><button data-f="exp">Expired</button><button data-f="free">Free</button></div><div id="sx-res"></div>';
+ c.innerHTML='<div class="sx-bar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sx-q" type="text" placeholder="Search keys or users" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="sx-x">\u00d7</button></div><div class="sx-ch"><button data-f="all" class="on">All</button><button data-f="live">Active</button><button data-f="exp">Expired</button><button data-f="free">Unassigned</button></div><div id="sx-res"></div>';
  v.insertBefore(c,v.firstChild);
  var inp=c.querySelector("#sx-q"),x=c.querySelector("#sx-x");
  inp.addEventListener("input",function(){x.style.display=inp.value?"block":"none";draw()});
@@ -1597,7 +1597,7 @@ function mkSearch(v){
   var u=e.target.closest&&e.target.closest("button[data-u]");
   if(u){toggleUser(u.getAttribute("data-u"));return}
   var r=e.target.closest&&e.target.closest("[data-k]");
-  if(r){if(window.abOpenKey)window.abOpenKey(r.getAttribute("data-k"));else T("Key Sheet ma jiro")}});
+  if(r){if(window.abOpenKey)window.abOpenKey(r.getAttribute("data-k"));else T("Key sheet unavailable")}});
  draw()}
 var CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function rnd(n){var a=new Uint32Array(n),s="",i;crypto.getRandomValues(a);for(i=0;i<n;i++)s+=CH.charAt(a[i]%CH.length);return s}
@@ -1618,7 +1618,7 @@ function build(sm,key,days,dev){
   if(f==="status"&&typeof v==="string"){r[f]=/^active$/i.test(v)?v:"active"}
  });
  return r}
-function msgText(){var L=LAST;return "\ud83d\udd11 Keys ("+L.keys.length+")\n"+L.keys.join("\n")+"\n\n\u23f3 "+L.days+" maalmood \u00b7 \ud83d\udcf1 "+L.dev+" device"+(L.dev>1?"s":"")}
+function msgText(){var L=LAST;return "\ud83d\udd11 Keys ("+L.keys.length+")\n"+L.keys.join("\n")+"\n\n\u23f3 "+L.days+" days \u00b7 \ud83d\udcf1 "+L.dev+" device"+(L.dev>1?"s":"")}
 function showRes(){
  var c=document.getElementById("sd-r");if(!c||!LAST)return;
  c.style.display="block";
@@ -1642,7 +1642,7 @@ async function gen(){
  finally{busy=false;go.disabled=false;go.textContent="Generate"}}
 function mkStudio(v){
  var c=document.createElement("div");c.id="ab-sd";
- c.innerHTML='<div class="sd-c"><div class="sd-t">Bulk generate</div><label>Prefix (optional)</label><input id="sd-p" type="text" placeholder="ABDI" maxlength="12" autocomplete="off" autocapitalize="characters"><div class="sd-g2"><div><label>Duration</label><select id="sd-d"><option value="1">1 day</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">365 days</option></select></div><div><label>Devices</label><input id="sd-v" type="number" min="1" value="1" inputmode="numeric"></div></div><label>Quantity (max 50)</label><input id="sd-q" type="number" min="1" max="50" value="10" inputmode="numeric"><div class="sd-ch"><button data-n="5">5</button><button data-n="10" class="on">10</button><button data-n="25">25</button><button data-n="50">50</button></div><div class="sd-e" id="sd-e"></div><button id="sd-go">Generate</button></div><div class="sd-c" id="sd-r" style="display:none"></div>';
+ c.innerHTML='<div class="sd-c"><div class="sd-t">Bulk generate</div><label>Prefix (optional)</label><input id="sd-p" type="text" placeholder="ABDI" maxlength="12" autocomplete="off" autocapitalize="characters"><div class="sd-g2"><div><label>Duration</label><select id="sd-d"><option value="1">1 day</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option><option value="0">Lifetime</option></select></div><div><label>Devices</label><input id="sd-v" type="number" min="1" value="1" inputmode="numeric"></div></div><label>Quantity (max 50)</label><input id="sd-q" type="number" min="1" max="50" value="10" inputmode="numeric"><div class="sd-ch"><button data-n="5">5</button><button data-n="10" class="on">10</button><button data-n="25">25</button><button data-n="50">50</button></div><div class="sd-e" id="sd-e"></div><button id="sd-go">Generate</button></div><div class="sd-c" id="sd-r" style="display:none"></div>';
  v.insertBefore(c,v.firstChild);
  c.addEventListener("click",function(e){
   var n=e.target.closest&&e.target.closest("button[data-n]");
@@ -1797,11 +1797,11 @@ function csv(){
  var t=[k.join(",")].concat(D.map(function(r){return k.map(function(x){return q(r[x])}).join(",")})).join("\n");
  dl("abdi-keys-"+new Date().toISOString().slice(0,10)+".csv",t,"text/csv");T("CSV waa la soo dejiyay")}
 function pwSheet(){
- var s=sheet('<h3>Change password</h3><label>New password</label><input id="st-p1" type="password" autocomplete="new-password"><label>Confirm</label><input id="st-p2" type="password" autocomplete="new-password"><div class="st-e"></div><button class="st-b p" id="st-go">Update password</button><button class="st-b" id="st-no">Cancel</button>');
+ var s=sheet('<h3>Change password</h3><label>New password</label><input id="st-p1b" type="password" autocomplete="new-password"><label>Confirm</label><input id="st-p2b" type="password" autocomplete="new-password"><div class="st-e"></div><button class="st-b p" id="st-go">Update password</button><button class="st-b" id="st-no">Cancel</button>');
  var er=s.querySelector(".st-e");
  s.querySelector("#st-no").onclick=shut;
  s.querySelector("#st-go").onclick=async function(){
-  var b=this,p1=s.querySelector("#st-p1").value,p2=s.querySelector("#st-p2").value;er.textContent="";
+  var b=this,p1=s.querySelector("#st-p1b").value,p2=s.querySelector("#st-p2b").value;er.textContent="";
   if(p1.length<6){er.textContent="Ugu yaraan 6 xaraf";return}
   if(p1!==p2){er.textContent="Labada password isma laha";return}
   var base=String(typeof SB!=="undefined"?SB:"").replace(/\/(rest|auth)\/v1.*$/,"").replace(/\/+$/,"");
@@ -2003,4 +2003,8 @@ function tick(){
 setInterval(tick,1200);setTimeout(tick,700);
 })();
 /* ===== /IOS WIDGETS JS ===== */
-</script></body></html>
+</script><style id="ab-bugfix">body{padding-bottom:130px!important}.kx-s,.sheet{position:relative}.ab-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(120,120,128,.25);color:#fff;font-size:18px;line-height:1;z-index:5}</style>
+<script id="ab-bugfix-js">(function(){function addX(){document.querySelectorAll(".kx-s").forEach(function(sh){if(sh.querySelector(".ab-x"))return;var b=document.createElement("button");b.className="ab-x";b.textContent="\u00d7";b.setAttribute("aria-label","Close");b.onclick=function(){var o=sh.closest("#kx-o")||sh.parentNode;if(o)o.remove()};sh.appendChild(b)});var cr=document.getElementById("c-cr"),cl=document.getElementById("c-clr");if(cr&&cl){var empty=!cr.textContent.trim();cl.disabled=empty;cl.style.opacity=empty?.35:1;if(empty&&!cr.dataset.fx){cr.dataset.fx=1;cr.innerHTML='<div class="empty">No crash reports</div>'}}}
+new MutationObserver(addX).observe(document.body,{childList:true,subtree:true});addX();setInterval(addX,2000);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.getElementById("kx-o");if(o)o.remove()}});})();</script>
+</body></html>
