@@ -555,7 +555,7 @@ if($("v-keys")){
 const K={rows:[],q:""};
 function __oldToast(m){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2400)}
 function ask(msg,ok){return new Promise(res=>{let m=$("mod");if(!m){m=document.createElement("div");m.id="mod";document.body.appendChild(m)}
-m.innerHTML='<div class="card"><p style="margin:0 0 18px;font-size:16px">'+esc(msg)+'</p><div class="ka"><button id="m-no">Jooji</button><button class="dg" id="m-ok">'+esc(ok)+'</button></div></div>';
+m.innerHTML='<div class="card"><p style="margin:0 0 18px;font-size:16px">'+esc(msg)+'</p><div class="ka"><button id="m-no">Cancel</button><button class="dg" id="m-ok">'+esc(ok)+'</button></div></div>';
 m.classList.add("on");const done=v=>{m.classList.remove("on");res(v)};$("m-no").onclick=()=>done(false);$("m-ok").onclick=()=>done(true)})}
 function mk(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=crypto.getRandomValues(new Uint8Array(16));let s="";for(let i=0;i<16;i++){s+=A[b[i]%32];if(i%4===3&&i<15)s+="-"}return s}
 function st(k){return(k.expires_at&&new Date(k.expires_at)<new Date())?"expired":k.status}
@@ -597,7 +597,7 @@ $("v-keys").innerHTML='<div class="card"><h3 style="margin:0 0 14px">Generate ke
 +'<button class="pbtn" id="k-gen">Generate</button></div>'
 +'<div class="sec"><input class="srch" id="k-q" placeholder="Raadi key…" autocomplete="off"><div id="k-list"></div></div>';
 function pick(title,opts,cur){return new Promise(res=>{let s=$("sheet");if(!s){s=document.createElement("div");s.id="sheet";document.body.appendChild(s)}
-s.innerHTML='<div class="sh"><div class="g"><div class="t">'+esc(title)+'</div>'+opts.map(o=>{const c=String(o[0])===String(cur);return '<button data-v="'+o[0]+'" class="'+(c?"cur":"")+'"><span>'+esc(o[1])+'</span><span>'+(c?"\u2713":"")+'</span></button>'}).join("")+'</div><div class="g"><button class="cl" style="justify-content:center;font-weight:600">Jooji</button></div></div>';
+s.innerHTML='<div class="sh"><div class="g"><div class="t">'+esc(title)+'</div>'+opts.map(o=>{const c=String(o[0])===String(cur);return '<button data-v="'+o[0]+'" class="'+(c?"cur":"")+'"><span>'+esc(o[1])+'</span><span>'+(c?"\u2713":"")+'</span></button>'}).join("")+'</div><div class="g"><button class="cl" style="justify-content:center;font-weight:600">Cancel</button></div></div>';
 s.classList.add("on");requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("show")));
 const done=v=>{s.classList.remove("show");setTimeout(()=>s.classList.remove("on"),380);res(v)};
 s.onclick=e=>{const b=e.target.closest("button");if(b)done(b.classList.contains("cl")?null:b.dataset.v);else if(e.target===s)done(null)}})}
@@ -1253,7 +1253,7 @@ sch();setTimeout(run,1200)
 (function(){
 function lf(t,root){var a=(root||document).querySelectorAll("*");for(var i=0;i<a.length;i++){var e=a[i];if(!e.children.length&&e.textContent.trim()===t)return e}return null}
 function T(m){try{toast(m)}catch(e){}}
-function close(){var o=document.getElementById("kx-o");if(o)o.remove()}
+function close(){["kx-o","ks-o","st-o"].forEach(function(id){var o=document.getElementById(id);if(o)o.remove()})}
 function sheet(h){close();var o=document.createElement("div");o.id="kx-o";o.innerHTML='<div class="kx-s"><div class="kx-g"></div>'+h+'</div>';o.addEventListener("click",function(e){if(e.target===o)close()});document.body.appendChild(o);return o.firstChild}
 function err(el,m){var e=el.querySelector(".kx-e");if(e)e.textContent=m}
 function JH(){return {"Content-Type":"application/json","Prefer":"return=minimal"}}
@@ -2003,8 +2003,8 @@ function tick(){
 setInterval(tick,1200);setTimeout(tick,700);
 })();
 /* ===== /IOS WIDGETS JS ===== */
-</script><style id="ab-bugfix">body{padding-bottom:130px!important}.kx-s,.sheet{position:relative}.ab-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(120,120,128,.25);color:#fff;font-size:18px;line-height:1;z-index:5}</style>
-<script id="ab-bugfix-js">(function(){function addX(){document.querySelectorAll(".kx-s").forEach(function(sh){if(sh.querySelector(".ab-x"))return;var b=document.createElement("button");b.className="ab-x";b.textContent="\u00d7";b.setAttribute("aria-label","Close");b.onclick=function(){var o=sh.closest("#kx-o")||sh.parentNode;if(o)o.remove()};sh.appendChild(b)});var cr=document.getElementById("c-cr"),cl=document.getElementById("c-clr");if(cr&&cl){var empty=!cr.textContent.trim();cl.disabled=empty;cl.style.opacity=empty?.35:1;if(empty&&!cr.dataset.fx){cr.dataset.fx=1;cr.innerHTML='<div class="empty">No crash reports</div>'}}}
+</script><style id="ab-bugfix">body{padding-bottom:130px!important}.kx-s,.ks,.ss{position:relative}.ab-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(120,120,128,.25);color:#fff;font-size:18px;line-height:1;z-index:5}#ab-sx .sx-ch button{padding:9px 13px!important;font-size:14px!important}</style>
+<script id="ab-bugfix-js">(function(){function addX(){document.querySelectorAll(".kx-s,.ks,.ss").forEach(function(sh){if(sh.querySelector(".ab-x"))return;var b=document.createElement("button");b.className="ab-x";b.textContent="\u00d7";b.setAttribute("aria-label","Close");b.onclick=function(){var o=sh.closest("#kx-o,#ks-o,#st-o")||sh.parentNode;if(o)o.remove()};sh.appendChild(b)});var cr=document.getElementById("c-cr"),cl=document.getElementById("c-clr");if(cr&&cl){var empty=!cr.textContent.trim();cl.disabled=empty;cl.style.opacity=empty?.35:1;if(empty&&!cr.dataset.fx){cr.dataset.fx=1;cr.innerHTML='<div class="empty">No crash reports</div>'}}}
 new MutationObserver(addX).observe(document.body,{childList:true,subtree:true});addX();setInterval(addX,2000);
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.getElementById("kx-o");if(o)o.remove()}});})();</script>
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){["kx-o","ks-o","st-o"].forEach(function(id){var o=document.getElementById(id);if(o)o.remove()})}});})();</script>
 </body></html>
