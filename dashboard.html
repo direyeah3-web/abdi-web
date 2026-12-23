@@ -546,7 +546,7 @@ count("license_keys?select=id&expires_at=lt."+now),
 count("activity?select=id&created_at=gte."+d0.toISOString())]);
 ["s-users","s-active","s-expired","s-today"].forEach((id,i)=>$(id).textContent=r[i]);
 const rows=await(await api("/activity?select=message,created_at&order=created_at.desc&limit=8")).json();
-$("act").innerHTML=rows.length?rows.map(x=>'<div class="row"><span>'+esc(x.message)+'</span><span>'+new Date(x.created_at).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+'</span></div>').join(""):'<div class="empty"><b>Wax hawl ah ma jiraan</b></div>';
+$("act").innerHTML=rows.length?rows.map(x=>'<div class="row"><span>'+esc(x.message)+'</span><span>'+new Date(x.created_at).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+'</span></div>').join(""):'<div class="empty"><b>No activity yet</b></div>';
 }catch(err){if(err.message!=="auth"){$("pill").textContent="Offline";$("act").innerHTML='<div class="empty"><b>Khalad</b>Xogta lama soo qaadin. Isku day mar kale.</div>'}}}
 loadOverview();
 
@@ -591,11 +591,11 @@ async function loadKeys(){$("k-list").innerHTML='<div class="card empty">Loading
 try{const x=await api("/license_keys?select=*&order=created_at.desc&limit=500");if(!x.ok)throw 0;K.rows=await x.json();renderKeys()}
 catch(e){if(!(e&&e.message==="auth"))$("k-list").innerHTML='<div class="card empty"><b>Khalad</b>Keys lama soo qaadin.</div>'}}
 $("v-keys").innerHTML='<div class="card"><h3 style="margin:0 0 14px">Generate keys</h3><div class="fg">'
-+'<label>Muddo<input type="hidden" id="k-days" value="30"><button type="button" class="sel" id="k-dbtn"><span id="k-dtxt">30 days</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></label>'
-+'<label>Aaladaha (devices)<input id="k-dev" type="number" min="1" max="100" value="1"></label>'
-+'<label>Tirada<input id="k-qty" type="number" min="1" max="50" value="1"></label></div>'
++'<label>Duration<input type="hidden" id="k-days" value="30"><button type="button" class="sel" id="k-dbtn"><span id="k-dtxt">30 days</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></label>'
++'<label>Devices<input id="k-dev" type="number" min="1" max="100" value="1"></label>'
++'<label>Quantity<input id="k-qty" type="number" min="1" max="50" value="1"></label></div>'
 +'<button class="pbtn" id="k-gen">Generate</button></div>'
-+'<div class="sec"><input class="srch" id="k-q" placeholder="Raadi key…" autocomplete="off"><div id="k-list"></div></div>';
++'<div class="sec"><input class="srch" id="k-q" placeholder="Search keys…" autocomplete="off"><div id="k-list"></div></div>';
 function pick(title,opts,cur){return new Promise(res=>{let s=$("sheet");if(!s){s=document.createElement("div");s.id="sheet";document.body.appendChild(s)}
 s.innerHTML='<div class="sh"><div class="g"><div class="t">'+esc(title)+'</div>'+opts.map(o=>{const c=String(o[0])===String(cur);return '<button data-v="'+o[0]+'" class="'+(c?"cur":"")+'"><span>'+esc(o[1])+'</span><span>'+(c?"\u2713":"")+'</span></button>'}).join("")+'</div><div class="g"><button class="cl" style="justify-content:center;font-weight:600">Cancel</button></div></div>';
 s.classList.add("on");requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("show")));
@@ -648,7 +648,7 @@ if(!r[0].ok)throw 0;R.rows=await r[0].json();R.users={};
 if(r[1].ok)(await r[1].json()).forEach(p=>{if(p.referral_code)(R.users[p.referral_code]=R.users[p.referral_code]||[]).push(p.username)});
 renderRefs()}catch(e){if(!(e&&e.message==="auth"))$("r-list").innerHTML='<div class="card empty"><b>Khalad</b>Codes lama soo qaadin.</div>'}}
 $("v-referrals").innerHTML='<div class="card"><h3 style="margin:0 0 14px">Create referral code</h3><div class="fg">'
-+'<label>Code (ikhtiyaari)<input id="r-code" placeholder="Auto: ABDI-XXXXXX" autocapitalize="characters" autocomplete="off"></label>'
++'<label>Code (optional)<input id="r-code" placeholder="Auto: ABDI-XXXXXX" autocapitalize="characters" autocomplete="off"></label>'
 +'<label>Isticmaal ugu badnaan<input id="r-max" type="number" min="1" max="1000" value="1"></label></div>'
 +'<button class="pbtn" id="r-gen">Create code</button></div>'
 +'<div class="sec"><div id="r-list"></div></div>';
@@ -693,7 +693,7 @@ async function loadUsers(){$("u-list").innerHTML='<div class="card empty">Loadin
 try{const r=await Promise.all([api("/profiles?select=id,username,is_admin,status,created_at&order=created_at.desc&limit=1000"),api("/license_keys?select=id,key,assigned_to&limit=1000")]);
 if(!r[0].ok||!r[1].ok)throw 0;U.rows=await r[0].json();U.keys=await r[1].json();renderUsers()}
 catch(e){if(!(e&&e.message==="auth"))$("u-list").innerHTML='<div class="card empty"><b>Khalad</b>Users lama soo qaadin.</div>'}}
-$("v-users").innerHTML='<input class="srch" id="u-q" placeholder="Raadi user…" autocomplete="off"><div id="u-list"></div>';
+$("v-users").innerHTML='<input class="srch" id="u-q" placeholder="Search users…" autocomplete="off"><div id="u-list"></div>';
 $("u-q").oninput=e=>{U.q=e.target.value.trim().toLowerCase();renderUsers()};
 $("u-list").onclick=e=>{const b=e.target.closest("button");if(b)uact(b.dataset.a,b.dataset.id,b.dataset.kid)};
 loadUsers();
@@ -748,7 +748,7 @@ const hd=()=>({apikey:KEY,Authorization:"Bearer "+localStorage.getItem("abdi_tok
 const putPw=pw=>fetch(SB+"/auth/v1/user",{method:"PUT",headers:hd(),body:JSON.stringify({password:pw})});
 function renderSettings(){
 S.innerHTML='<div class="card"><b>Profile</b><div class="km" style="margin-top:8px">Username: <span style="font-family:ui-monospace,monospace">'+E(u)+'</span></div></div>'
-+'<div class="card" style="margin-top:12px"><b>Beddel password</b><input id="st-p1" type="password" placeholder="Password cusub" class="st-i"><input id="st-p2" type="password" placeholder="Ku celi password-ka" class="st-i"><button id="st-pw" class="st-b">Cusboonaysii password</button></div>'
++'<div class="card" style="margin-top:12px"><b>Change password</b><input id="st-p1" type="password" placeholder="New password" class="st-i"><input id="st-p2" type="password" placeholder="Confirm password" class="st-i"><button id="st-pw" class="st-b">Update password</button></div>'
 +'<div class="card" style="margin-top:12px"><b>Backup</b><div class="km" style="margin-top:6px">Soo dejiso data-ga oo JSON ah</div><button id="st-ex" class="st-b">Export JSON</button></div>'
 +'<div class="card" style="margin-top:12px"><b>Activity log</b><div class="km" style="margin-top:6px">Tirtir dhammaan hawlaha la diiwaangeliyay</div><button id="st-cl" class="st-b st-d">Clear activity</button></div>';
 $("st-pw").onclick=async()=>{
@@ -840,7 +840,7 @@ const grp=(title,rows)=>'<div class="io-h">'+title+'</div><div class="io-g">'+ro
 function renderSettings(){
 S.innerHTML='<div class="io-wrap">'
 +grp("Akoonka",row("io-u","user","Magaca isticmaalaha",'<span class="io-v">'+E(u)+'</span>')+row("io-pw","lock","Beddel password",chev)
-+'<div class="io-f" id="io-pwf" style="display:none"><input id="io-p1" type="password" placeholder="Password cusub"><input id="io-p2" type="password" placeholder="Ku celi password-ka"><button id="io-ps" class="io-b">Cusboonaysii</button></div>')
++'<div class="io-f" id="io-pwf" style="display:none"><input id="io-p1" type="password" placeholder="New password"><input id="io-p2" type="password" placeholder="Confirm password"><button id="io-ps" class="io-b">Update</button></div>')
 +grp("Xogta",row("io-ex","down","Soo deji backup (JSON)",chev)+row("io-cl","trash","Tirtir hawlaha",chev,1))
 +grp("Dareenka",row("io-sn","vol","Dhawaaqa taabashada",'<span class="io-sw'+(snd()?' on':'')+'" id="io-swv"></span>'))
 +grp("Nidaamka",row("io-vr","info","Nooca",'<span class="io-v">Abdi Panel 1.0</span>')+row("io-lo","out","Ka bax",chev,1))
@@ -1104,7 +1104,7 @@ el.innerHTML=C.ann.map(a=>'<div class="card kc"><div class="kk" style="font-fami
 +'<div class="km"><span class="bd '+(a.active?"active":"inactive")+'">'+(a.active?"live":"hidden")+'</span><span>'+tf(a.created_at)+'</span></div>'
 +'<div class="ka"><button data-a="atoggle" data-id="'+a.id+'">'+(a.active?"Hide":"Show")+'</button><button class="dg" data-a="adel" data-id="'+a.id+'">Delete</button></div></div>').join("")}
 function renderCr(){const el=$("c-cr");
-if(!C.cr.length){el.innerHTML='<div class="card empty"><b>Crash ma jiro</b>Wax khalad ah lama soo sheegin.</div>';return}
+if(!C.cr.length){el.innerHTML='<div class="card empty"><b>No crashes</b>No errors reported.</div>';return}
 el.innerHTML='<div class="card">'+C.cr.map(r=>'<div class="row"><span>'+esc((r.message||"(no message)").slice(0,140))+'<br><span style="color:var(--m);font-size:12px">v'+esc(r.app_version==null?"?":r.app_version)+" \u00b7 "+esc(String(r.device_id).slice(0,8))+'</span></span><span>'+tf(r.created_at)+'</span></div>').join("")+'</div>'}
 function drawCtl(){const c=C.cfg;
 $("v-control").innerHTML=
@@ -1275,7 +1275,7 @@ function build(sm,key,days,dev){
  return r}
 function done(){close();try{refresh()}catch(e){}}
 function custom(){
- var s=sheet('<h3>Custom key</h3><p>Qor key-ga aad rabto.</p><label>Key</label><input id="kx-k" placeholder="ABDI-VIP-0001" autocapitalize="characters" autocomplete="off"><label>Duration</label><select id="kx-d"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option><option value="0">Lifetime</option></select><label>Devices</label><input id="kx-v" type="number" min="1" value="1"><div class="kx-e"></div><button class="kx-b" id="kx-go">Create key</button><button class="kx-b x" id="kx-no">Cancel</button>');
+ var s=sheet('<h3>Custom key</h3><p>Type the key you want.</p><label>Key</label><input id="kx-k" placeholder="ABDI-VIP-0001" autocapitalize="characters" autocomplete="off"><label>Duration</label><select id="kx-d"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option><option value="0">Lifetime</option></select><label>Devices</label><input id="kx-v" type="number" min="1" value="1"><div class="kx-e"></div><button class="kx-b" id="kx-go">Create key</button><button class="kx-b x" id="kx-no">Cancel</button>');
  var inp=s.querySelector("#kx-k");
  inp.addEventListener("input",function(){inp.value=inp.value.toUpperCase().replace(/[^A-Z0-9\-_]/g,"")});
  s.querySelector("#kx-no").onclick=close;
@@ -1296,17 +1296,17 @@ function custom(){
   }catch(e){err(s,String(e).slice(0,200));b.disabled=false}
  }}
 function delall(){
- var s=sheet('<h3>Delete all keys</h3><p id="kx-c">All keys will be deleted permanently.</p><label>Qor DELETE si aad u xaqiijiso</label><input id="kx-t" placeholder="DELETE" autocapitalize="characters" autocomplete="off"><div class="kx-e"></div><button class="kx-b r" id="kx-go">Delete all</button><button class="kx-b x" id="kx-no">Cancel</button>');
+ var s=sheet('<h3>Delete all keys</h3><p id="kx-c">All keys will be deleted permanently.</p><label>Type DELETE to confirm</label><input id="kx-t" placeholder="DELETE" autocapitalize="characters" autocomplete="off"><div class="kx-e"></div><button class="kx-b r" id="kx-go">Delete all</button><button class="kx-b x" id="kx-no">Cancel</button>');
  s.querySelector("#kx-no").onclick=close;
  s.querySelector("#kx-go").onclick=async function(){
   var b=this;
-  if(s.querySelector("#kx-t").value.trim().toUpperCase()!=="DELETE"){err(s,"Qor DELETE");return}
+  if(s.querySelector("#kx-t").value.trim().toUpperCase()!=="DELETE"){err(s,"Type DELETE");return}
   b.disabled=true;err(s,"");
   try{
    var a=await api("/license_keys?select=*");
    var aj=await a.json();
-   if(!Array.isArray(aj)){err(s,"Keys lama soo qaadin");b.disabled=false;return}
-   if(!aj.length){err(s,"Keys ma jiraan");b.disabled=false;return}
+   if(!Array.isArray(aj)){err(s,"Could not load keys");b.disabled=false;return}
+   if(!aj.length){err(s,"No keys");b.disabled=false;return}
    var r=await api("/license_keys?key=not.is.null",{method:"DELETE",headers:{"Prefer":"return=minimal"}});
    if(r.ok){T(aj.length+" keys waa la tirtiray");done()}
    else{err(s,"Khalad "+r.status+": "+(await r.text()).slice(0,220));b.disabled=false}
@@ -1349,7 +1349,7 @@ function mk(){
  var ins=c.querySelectorAll("input");if(!ins.length)return;
  var last=ins[ins.length-1];
  var lb=document.createElement("label");lb.id="kx-cl";lb.textContent="Custom key (optional)";
- var inp=document.createElement("input");inp.id="kx-ck";inp.type="text";inp.placeholder="Madhan = auto key";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;
+ var inp=document.createElement("input");inp.id="kx-ck";inp.type="text";inp.placeholder="Empty = auto key";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;
  var er=document.createElement("div");er.id="kx-ce";
  last.insertAdjacentElement("afterend",lb);lb.insertAdjacentElement("afterend",inp);inp.insertAdjacentElement("afterend",er)}
 async function make(card,inp,er){
@@ -1814,9 +1814,9 @@ function defSheet(){
   DEFOK=false;shut();T("Waa la keydiyay");render()}}
 async function cleanSheet(){
  if(!D)await loadAll();
- var f=EF();if(!f){T("Expiry column lama helin");return}
+ var f=EF();if(!f){T("Expiry column not found");return}
  var now=Date.now(),ex=D.filter(function(r){return r.key&&r[f]&&new Date(r[f]).getTime()<now});
- if(!ex.length){T("Key dhacay ma jiro");return}
+ if(!ex.length){T("No expired keys");return}
  var s=sheet('<h3>Delete expired keys</h3><p>'+ex.length+' expired keys will be deleted permanently.</p><div class="st-e"></div><button class="st-b r" id="st-go">Delete '+ex.length+' keys</button><button class="st-b" id="st-no">Cancel</button>');
  var er=s.querySelector(".st-e");
  s.querySelector("#st-no").onclick=shut;
@@ -2017,5 +2017,13 @@ async function expiryWarn(){try{var r=await api("/license_keys?select=key,expire
 function tick(){sheetTools();labels();audit()}
 new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();setInterval(tick,2500);setTimeout(expiryWarn,4000);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(b&&/generate|delete|deactivate|activate/i.test(b.textContent))log(b.textContent.trim())},true);
+})();</script>
+<script id="ab-deepfix">(function(){
+var MAP={"Wax live user ah ma jiraan hadda.":"No live users right now.","Wax activity ah wali ma jiro.":"No activity yet.","Wax dhacaya 7 maalmood gudahood ma jiraan":"Nothing expiring within 7 days","Key dhacay ma jiro":"No expired keys","Furaha firfircoon":"Active keys","Waxqabadka — 14-kii maalmood":"Activity — last 14 days","7 maalmood":"7 days","14 maalmood":"14 days","30 maalmood":"30 days","Keys dhacaya 7 maalmood gudahood":"Keys expiring within 7 days","Hawlaha 7 maalmood":"Activity, last 7 days","Khalad":"Error","Ma suurtagalin":"Couldn't complete"};
+function tr(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){var t=n.nodeValue.trim();if(MAP[t])n.nodeValue=n.nodeValue.replace(t,MAP[t])}
+document.querySelectorAll(".an-bars").forEach(function(b){if(b.dataset.fx)return;var nums=b.textContent.replace(/[^0-9]/g,"");if(!nums||/^0+$/.test(nums)){b.dataset.fx=1;var d=document.createElement("div");d.textContent="No activity in this period";d.style.cssText="opacity:.55;text-align:center;padding:18px";b.parentNode.appendChild(d)}});
+document.querySelectorAll("*").forEach(function(e){if(e.children.length||e.textContent.trim()!=="Passcode Lock"||e.dataset.fx)return;e.dataset.fx=1;var on=false;try{on=!!localStorage.getItem("ab_pin")}catch(x){}e.textContent="Passcode Lock ("+(on?"On":"Off")+")"})}
+var t;function sch(){clearTimeout(t);t=setTimeout(tr,300)}
+new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});tr();setTimeout(tr,1500);
 })();</script>
 </body></html>
