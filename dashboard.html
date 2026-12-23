@@ -2007,4 +2007,33 @@ setInterval(tick,1200);setTimeout(tick,700);
 <script id="ab-bugfix-js">(function(){function addX(){document.querySelectorAll(".kx-s,.ks,.ss").forEach(function(sh){if(sh.querySelector(".ab-x"))return;var b=document.createElement("button");b.className="ab-x";b.textContent="\u00d7";b.setAttribute("aria-label","Close");b.onclick=function(){var o=sh.closest("#kx-o,#ks-o,#st-o")||sh.parentNode;if(o)o.remove()};sh.appendChild(b)});var cr=document.getElementById("c-cr"),cl=document.getElementById("c-clr");if(cr&&cl){var empty=!cr.textContent.trim();cl.disabled=empty;cl.style.opacity=empty?.35:1;if(empty&&!cr.dataset.fx){cr.dataset.fx=1;cr.innerHTML='<div class="empty">No crash reports</div>'}}}
 new MutationObserver(addX).observe(document.body,{childList:true,subtree:true});addX();setInterval(addX,2000);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){["kx-o","ks-o","st-o"].forEach(function(id){var o=document.getElementById(id);if(o)o.remove()})}});})();</script>
+<style id="ab-feat">.ab-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ab-tools button{padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-weight:600}.ab-tools button.on{background:#0a84ff}.ks .ab-tools button{flex:1}</style>
+<script id="ab-feat-js">(function(){
+function T(m){try{toast(m)}catch(e){alert(m)}}
+function log(a){try{var l=JSON.parse(localStorage.getItem("ab_audit")||"[]");l.unshift({t:new Date().toISOString(),a:a});localStorage.setItem("ab_audit",JSON.stringify(l.slice(0,100)))}catch(e){}}
+async function patch(key,body){var r=await api("/license_keys?key=eq."+encodeURIComponent(key),{method:"PATCH",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);log("key "+key.slice(-4)+" "+Object.keys(body).join(","));try{refresh()}catch(e){}}
+function sheetTools(){document.querySelectorAll(".ks").forEach(function(sh){if(sh.querySelector(".ab-tools"))return;var kEl=sh.querySelector(".ks-k");if(!kEl)return;var key=kEl.textContent.trim();var d=document.createElement("div");d.className="ab-tools";
+d.innerHTML='<button data-a="reset">Reset device</button><button data-a="dev">Edit devices</button><button data-a="exp">Custom expiry</button>';
+d.onclick=async function(e){var b=e.target.closest("button");if(!b)return;try{
+if(b.dataset.a==="reset"){if(!confirm("Reset device for this key?"))return;await patch(key,{assigned_to:null});T("Device reset done")}
+if(b.dataset.a==="dev"){var v=prompt("Max devices:","1");if(!v)return;await patch(key,{device_limit:Math.max(1,parseInt(v)||1)});T("Devices updated")}
+if(b.dataset.a==="exp"){var v2=prompt("Expiry date YYYY-MM-DD:");if(!v2)return;await patch(key,{expires_at:new Date(v2+"T23:59:59").toISOString()});T("Expiry updated")}
+}catch(x){T("Error "+x.message)}};sh.appendChild(d)})}
+function keyTools(){var v=document.getElementById("v-keys");if(!v||document.getElementById("ab-kt"))return;var d=document.createElement("div");d.className="ab-tools";d.id="ab-kt";
+d.innerHTML='<button data-f="all" class="on">All</button><button data-f="active">Active</button><button data-f="expired">Expired</button><button data-f="inactive">Inactive</button><button id="ab-exp">Export CSV</button>';
+d.onclick=function(e){var b=e.target.closest("button");if(!b)return;
+if(b.id==="ab-exp"){var rows=[["key","status","expiry"]];document.querySelectorAll("#v-keys .kc").forEach(function(c){var k=c.querySelector(".kk"),bd=c.querySelector(".bd");rows.push([k?k.textContent:"",bd?bd.textContent:"",""])});var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(function(r){return r.join(",")}).join("\n")],{type:"text/csv"}));a.download="keys.csv";a.click();log("export csv");return}
+d.querySelectorAll("[data-f]").forEach(function(z){z.classList.toggle("on",z===b)});var f=b.dataset.f;
+document.querySelectorAll("#v-keys .kc").forEach(function(c){var bd=(c.querySelector(".bd")||{}).textContent||"";c.style.display=(f==="all"||bd.toLowerCase().indexOf(f)>-1)?"":"none"})};
+var srch=v.querySelector(".srch,input");if(srch&&srch.parentNode)srch.parentNode.insertBefore(d,srch.nextSibling);else v.insertBefore(d,v.firstChild)}
+function labels(){document.querySelectorAll("*").forEach(function(e){if(e.children.length)return;var t=e.textContent.trim();
+if(t==="Activity heatmap (7\u00d724)")e.textContent="Activity heatmap (days \u00d7 hours, darker = more)";
+if(t==="Keys status")e.textContent="Keys status (active in centre)"})}
+function audit(){var v=document.getElementById("v-settings");if(!v||document.getElementById("ab-audit"))return;var l=[];try{l=JSON.parse(localStorage.getItem("ab_audit")||"[]")}catch(e){}
+var d=document.createElement("div");d.id="ab-audit";d.className="card";d.innerHTML="<b>Audit log</b>"+(l.length?l.slice(0,20).map(function(x){return '<div style="margin-top:8px;opacity:.75">'+x.t.slice(0,16).replace("T"," ")+" \u00b7 "+x.a+"</div>"}).join(""):'<div style="margin-top:8px;opacity:.6">No actions logged yet</div>');v.appendChild(d)}
+async function expiryWarn(){try{var r=await api("/license_keys?select=key,expires_at,is_active&limit=1000");var j=await r.json();if(!Array.isArray(j))return;var soon=j.filter(function(k){return k.is_active!==false&&k.expires_at&&new Date(k.expires_at)-Date.now()<3*864e5&&new Date(k.expires_at)>Date.now()});if(soon.length)T(soon.length+" key(s) expire within 3 days")}catch(e){}}
+function tick(){sheetTools();keyTools();labels();audit()}
+new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();setInterval(tick,2500);setTimeout(expiryWarn,4000);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(b&&/generate|delete|deactivate|activate/i.test(b.textContent))log(b.textContent.trim())},true);
+})();</script>
 </body></html>
