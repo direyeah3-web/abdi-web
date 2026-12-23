@@ -1296,7 +1296,7 @@ function custom(){
   }catch(e){err(s,String(e).slice(0,200));b.disabled=false}
  }}
 function delall(){
- var s=sheet('<h3>Delete all keys</h3><p id="kx-c">Waa la tirtirayaa dhammaan keys-ka. Backup ayaa hore loo soo dejinayaa.</p><label>Qor DELETE si aad u xaqiijiso</label><input id="kx-t" placeholder="DELETE" autocapitalize="characters" autocomplete="off"><div class="kx-e"></div><button class="kx-b r" id="kx-go">Delete all</button><button class="kx-b x" id="kx-no">Cancel</button>');
+ var s=sheet('<h3>Delete all keys</h3><p id="kx-c">All keys will be deleted permanently.</p><label>Qor DELETE si aad u xaqiijiso</label><input id="kx-t" placeholder="DELETE" autocapitalize="characters" autocomplete="off"><div class="kx-e"></div><button class="kx-b r" id="kx-go">Delete all</button><button class="kx-b x" id="kx-no">Cancel</button>');
  s.querySelector("#kx-no").onclick=close;
  s.querySelector("#kx-go").onclick=async function(){
   var b=this;
@@ -1305,11 +1305,8 @@ function delall(){
   try{
    var a=await api("/license_keys?select=*");
    var aj=await a.json();
-   if(!Array.isArray(aj)){err(s,"Backup lama sameyn karo, waa la joojiyay");b.disabled=false;return}
+   if(!Array.isArray(aj)){err(s,"Keys lama soo qaadin");b.disabled=false;return}
    if(!aj.length){err(s,"Keys ma jiraan");b.disabled=false;return}
-   var bl=new Blob([JSON.stringify(aj,null,1)],{type:"application/json"}),u=URL.createObjectURL(bl),l=document.createElement("a");
-   l.href=u;l.download="abdi-keys-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(l);l.click();l.remove();
-   await new Promise(function(r){setTimeout(r,900)});
    var r=await api("/license_keys?key=not.is.null",{method:"DELETE",headers:{"Prefer":"return=minimal"}});
    if(r.ok){T(aj.length+" keys waa la tirtiray");done()}
    else{err(s,"Khalad "+r.status+": "+(await r.text()).slice(0,220));b.disabled=false}
@@ -1820,14 +1817,12 @@ async function cleanSheet(){
  var f=EF();if(!f){T("Expiry column lama helin");return}
  var now=Date.now(),ex=D.filter(function(r){return r.key&&r[f]&&new Date(r[f]).getTime()<now});
  if(!ex.length){T("Key dhacay ma jiro");return}
- var s=sheet('<h3>Delete expired keys</h3><p>'+ex.length+' key oo dhacay ayaa la tirtirayaa. Backup JSON ayaa hore loo soo dejinayaa.</p><div class="st-e"></div><button class="st-b r" id="st-go">Delete '+ex.length+' keys</button><button class="st-b" id="st-no">Cancel</button>');
+ var s=sheet('<h3>Delete expired keys</h3><p>'+ex.length+' expired keys will be deleted permanently.</p><div class="st-e"></div><button class="st-b r" id="st-go">Delete '+ex.length+' keys</button><button class="st-b" id="st-no">Cancel</button>');
  var er=s.querySelector(".st-e");
  s.querySelector("#st-no").onclick=shut;
  s.querySelector("#st-go").onclick=async function(){
   var b=this;b.disabled=true;er.textContent="";
   try{
-   dl("abdi-expired-backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(ex,null,1),"application/json");
-   await new Promise(function(r){setTimeout(r,900)});
    var ks=ex.map(function(r){return r.key});
    for(var i=0;i<ks.length;i+=40){
     var ch=ks.slice(i,i+40).map(encodeURIComponent).join(",");
