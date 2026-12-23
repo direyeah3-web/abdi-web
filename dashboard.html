@@ -1260,7 +1260,7 @@ function JH(){return {"Content-Type":"application/json","Prefer":"return=minimal
 function build(sm,key,days,dev){
  var r={},k;for(k in sm){r[k]=sm[k]}
  ["id","created_at","updated_at"].forEach(function(f){delete r[f]});
- var exp=new Date(Date.now()+days*864e5).toISOString();
+ var exp=days>0?new Date(Date.now()+days*864e5).toISOString():"2099-12-31T23:59:59.000Z";
  Object.keys(r).forEach(function(f){
   var v=r[f];
   if(f==="key"){r[f]=key;return}
@@ -1333,7 +1333,7 @@ function T(m){try{toast(m)}catch(e){}}
 function build(sm,key,days,dev){
  var r={},k;for(k in sm){r[k]=sm[k]}
  ["id","created_at","updated_at"].forEach(function(f){delete r[f]});
- var exp=new Date(Date.now()+days*864e5).toISOString();
+ var exp=days>0?new Date(Date.now()+days*864e5).toISOString():"2099-12-31T23:59:59.000Z";
  Object.keys(r).forEach(function(f){
   var v=r[f];
   if(f==="key"){r[f]=key;return}
@@ -1357,10 +1357,9 @@ function mk(){
  last.insertAdjacentElement("afterend",lb);lb.insertAdjacentElement("afterend",inp);inp.insertAdjacentElement("afterend",er)}
 async function make(card,inp,er){
  var key=inp.value.trim();
- var all=Array.prototype.slice.call(card.querySelectorAll("input")).filter(function(i){return i.id!=="kx-ck"});
- var dev=Math.max(1,parseInt(all[0]&&all[0].value)||1),qty=Math.max(1,parseInt(all[1]&&all[1].value)||1);
- var sel=card.querySelector("select"),days=30;
- if(sel){if(/^\d+$/.test(sel.value))days=+sel.value;else{var m=(sel.options[sel.selectedIndex].text||"").match(/\d+/);if(m)days=+m[0]}}
+ var devEl=document.getElementById("k-dev"),qtyEl=document.getElementById("k-qty"),daysEl=document.getElementById("k-days");
+ var dev=Math.max(1,parseInt(devEl&&devEl.value)||1),qty=Math.max(1,parseInt(qtyEl&&qtyEl.value)||1);
+ var days=daysEl?parseInt(daysEl.value)||0:30;
  er.textContent="";
  if(key.length<3){er.textContent="Key-gu waa inuu ugu yaraan 3 xaraf noqdaa";return}
  if(qty>1){er.textContent="Custom key waa hal key. Quantity ka dhig 1";return}
@@ -1605,7 +1604,7 @@ function gk(p){var g=p?[p,rnd(4),rnd(4)]:[rnd(4),rnd(4),rnd(4),rnd(4)];return g.
 function build(sm,key,days,dev){
  var r={},k;for(k in sm){r[k]=sm[k]}
  ["id","created_at","updated_at"].forEach(function(f){delete r[f]});
- var exp=new Date(Date.now()+days*864e5).toISOString();
+ var exp=days>0?new Date(Date.now()+days*864e5).toISOString():"2099-12-31T23:59:59.000Z";
  Object.keys(r).forEach(function(f){
   var v=r[f];
   if(f==="key"){r[f]=key;return}
