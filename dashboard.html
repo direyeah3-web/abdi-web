@@ -266,29 +266,130 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#0a8
 #tab>.on,#tab>.active,#tab>[aria-selected="true"],#tab .on,#tab .active{color:#0a84ff!important}
 /* ===== /APPLE BLUE ===== */
 
-/* ===== KEYS X ===== */
-#ab-kx{display:flex;gap:12px;padding:14px!important}
-#ab-kx button{flex:1;padding:15px 10px!important;border-radius:999px!important;font-size:16px!important;font-weight:600!important}
-#ab-kx .kx-a{background:#0a84ff!important;color:#fff!important;border:none!important;box-shadow:0 8px 24px rgba(10,132,255,.35)!important}
-#ab-kx .kx-d{background:rgba(255,69,58,.14)!important;color:#ff453a!important;border:1px solid rgba(255,69,58,.35)!important}
-#kx-o{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:flex-end}
-.kx-s{width:100%;max-height:88%;overflow:auto;background:#1c1c1e;border-radius:30px 30px 0 0;border:1px solid rgba(255,255,255,.10);border-bottom:none;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 24px);animation:kxUp .32s cubic-bezier(.2,.8,.2,1)}
-@keyframes kxUp{from{transform:translateY(100%)}to{transform:none}}
-.kx-g{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:4px auto 16px}
-.kx-s h3{font-size:22px;margin:0 0 6px;color:#fff}
-.kx-s p{color:rgba(235,235,245,.6);font-size:15px;margin:0 0 14px;line-height:1.4}
-.kx-s label{display:block;font-size:13px;font-weight:600;color:rgba(235,235,245,.5);margin:12px 0 6px}
-.kx-s input,.kx-s select{width:100%;box-sizing:border-box}
-.kx-s .kx-b{width:100%;margin-top:18px;padding:16px;border:none;border-radius:999px;font-size:17px;font-weight:600;color:#fff;background:#0a84ff}
-.kx-s .kx-b.r{background:#ff453a}
-.kx-s .kx-b.x{background:rgba(255,255,255,.1);margin-top:10px}
-.kx-s .kx-e{color:#ff453a;font-size:13px;margin-top:12px;word-break:break-word}
-/* ===== /KEYS X ===== */
+/* ===== FULL KEY MANAGER CSS ===== */
+#v-keys .km-gen{padding:18px!important}
+#v-keys .km-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+#v-keys .km-head h3{margin:0;font-size:19px;font-weight:700;letter-spacing:-.02em}
+#v-keys .km-mode{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px;gap:2px}
+#v-keys .km-mode button{border:0!important;background:none!important;color:var(--m)!important;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px!important;cursor:pointer;box-shadow:none!important;transition:.2s}
+#v-keys .km-mode button.on{background:rgba(255,255,255,.18)!important;color:#fff!important}
+#v-keys .km-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#v-keys .km-grid3{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:10px;margin-bottom:10px}
+#v-keys .km-f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--m)}
+#v-keys .km-f input,#v-keys .km-f select{width:100%;height:44px;margin:0;padding:0 12px;font-size:15px;color:#fff;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:14px!important;outline:0;box-sizing:border-box}
+#v-keys .km-f input.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em}
+#v-keys .km-f input:focus,#v-keys .km-f select:focus{border-color:var(--ac)!important;box-shadow:0 0 0 3px rgba(var(--ar),.22)!important}
+#v-keys .km-custom-days{display:none;margin-bottom:10px}
+#v-keys .km-custom-days.on{display:block}
+#v-keys .km-err{color:#ff453a;font-size:13px;min-height:0;margin:4px 0 8px;word-break:break-word}
+#v-keys .km-gen-row{display:flex;gap:8px;margin-top:4px}
+#v-keys .km-gen-row .pbtn{flex:1;height:48px;font-size:15px}
+#v-keys .km-res{margin-top:12px;background:rgba(48,209,88,.08);border:1px solid rgba(48,209,88,.26);border-radius:18px;padding:12px}
+#v-keys .km-res-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#30d158;margin-bottom:8px}
+#v-keys .km-res-list{max-height:140px;overflow:auto;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;line-height:1.6;color:#fff;word-break:break-all;margin-bottom:10px}
+#v-keys .km-res-acts{display:flex;gap:8px}
+#v-keys .km-res-acts button{flex:1;height:38px;border:0;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);cursor:pointer}
+#v-keys .km-res-acts button.pr{background:#30d158;color:#000}
 
-/* ===== KEYS X2 ===== */
-#kx-ce{color:#ff453a;font-size:13px;margin-top:8px;word-break:break-word}
-#kx-ck{font-family:ui-monospace,"SF Mono",Menlo,monospace!important;letter-spacing:.04em}
-/* ===== /KEYS X2 ===== */
+#v-keys .km-tools{display:flex;gap:8px;margin:14px 0 10px;align-items:center}
+#v-keys .km-tools .srch{flex:1;min-width:0;margin:0;height:44px;border-radius:999px!important;padding:0 16px;font-size:15px}
+#v-keys .km-ibtn{height:44px;padding:0 14px;border-radius:999px!important;border:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.07)!important;color:#fff!important;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none;box-shadow:none!important}
+#v-keys .km-ibtn.on{background:rgba(10,132,255,.22)!important;border-color:rgba(10,132,255,.45)!important;color:#64d2ff!important}
+#v-keys .km-ibtn.dg{color:#ff453a!important;border-color:rgba(255,69,58,.28)!important;background:rgba(255,69,58,.10)!important}
+
+#v-keys .km-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#v-keys .km-chips::-webkit-scrollbar{display:none}
+#v-keys .km-chip{flex:none;border:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.06)!important;color:rgba(235,235,245,.78)!important;padding:7px 12px;border-radius:999px!important;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:none!important}
+#v-keys .km-chip span{opacity:.65;font-weight:500;margin-left:3px}
+#v-keys .km-chip.on{background:var(--ac)!important;border-color:transparent!important;color:#fff!important}
+#v-keys .km-chip.on span{opacity:.85}
+
+#v-keys .km-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px;font-size:13px;color:var(--m)}
+#v-keys .km-bar-l{display:flex;align-items:center;gap:8px}
+#v-keys .km-bar-r{display:flex;align-items:center;gap:6px}
+#v-keys .km-mini{border:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.06)!important;color:#fff!important;border-radius:999px!important;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;box-shadow:none!important}
+#v-keys .km-mini.dg{color:#ff453a!important;border-color:rgba(255,69,58,.28)!important;background:rgba(255,69,58,.10)!important}
+
+#v-keys .km-bulk{display:none;background:rgba(10,132,255,.12);border:1px solid rgba(10,132,255,.35);border-radius:18px;padding:10px 12px;margin-bottom:12px}
+#v-keys .km-bulk.on{display:block}
+#v-keys .km-bulk-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#fff;margin-bottom:8px}
+#v-keys .km-bulk-acts{display:flex;flex-wrap:wrap;gap:6px}
+#v-keys .km-bulk-acts button{border:0!important;border-radius:999px!important;padding:7px 11px;font-size:12px;font-weight:600;color:#fff!important;background:rgba(255,255,255,.12)!important;cursor:pointer;box-shadow:none!important}
+#v-keys .km-bulk-acts button.pr{background:#0a84ff!important}
+#v-keys .km-bulk-acts button.dg{background:rgba(255,69,58,.22)!important;color:#ff453a!important}
+
+#v-keys .kc{padding:15px!important;margin-bottom:10px;position:relative;cursor:pointer}
+#v-keys .kc.sel{border-color:#0a84ff!important;box-shadow:0 0 0 1px rgba(10,132,255,.5)!important}
+#v-keys .kc-top{display:flex;align-items:center;gap:10px}
+#v-keys .kc-cb{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.3);flex:none;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+#v-keys.selecting .kc-cb{display:flex}
+#v-keys .kc.sel .kc-cb{background:#0a84ff;border-color:#0a84ff}
+#v-keys .kk{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:700;letter-spacing:.03em;word-break:break-all;flex:1;min-width:0}
+#v-keys .km{display:flex;gap:6px 8px;flex-wrap:wrap;color:var(--m);font-size:12px;margin:9px 0 10px;align-items:center}
+#v-keys .km-pill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(255,255,255,.08);color:rgba(235,235,245,.82)}
+#v-keys .km-pill.u{background:rgba(10,132,255,.16);color:#64d2ff}
+#v-keys .km-pill.d{background:rgba(255,214,10,.14);color:#ffd60a}
+#v-keys .km-pill.warn{background:rgba(255,159,10,.16);color:#ff9f0a}
+#v-keys .km-note{font-size:12px;color:rgba(235,235,245,.68);margin:-2px 0 10px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border-left:2px solid rgba(var(--ar),.65);word-break:break-word}
+#v-keys .ka{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#v-keys .ka button{height:36px;border-radius:12px!important;border:1px solid rgba(255,255,255,.09)!important;background:rgba(255,255,255,.06)!important;color:#fff!important;font-size:12px;font-weight:600;cursor:pointer;box-shadow:none!important;padding:0 4px}
+#v-keys .ka button.dg{color:#ff453a!important;background:rgba(255,69,58,.10)!important;border-color:rgba(255,69,58,.22)!important}
+#v-keys .km-danger{display:flex;gap:8px;margin-top:14px}
+#v-keys .km-danger button{flex:1;height:42px;border-radius:999px!important;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(255,69,58,.3)!important;background:rgba(255,69,58,.12)!important;color:#ff453a!important;box-shadow:none!important}
+#v-keys .km-danger button.sec{border-color:rgba(255,255,255,.12)!important;background:rgba(255,255,255,.07)!important;color:#fff!important}
+
+/* Bottom Sheet (Key Details + Confirm Modals) */
+#kx-o,#ks-o{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:flex-end;justify-content:center;transition:opacity .2s}
+#kx-o{z-index:99999}
+#ks-o.out{opacity:0}
+#kx-o .kx-s,#ks-o .ks{position:relative;width:100%;max-width:540px;max-height:92vh;overflow:auto;background:#1c1c1e;border-radius:30px 30px 0 0;border:1px solid rgba(255,255,255,.11);border-bottom:none;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 26px);animation:ksUp .3s cubic-bezier(.2,.8,.2,1);box-sizing:border-box}
+@keyframes ksUp{from{transform:translateY(100%)}to{transform:none}}
+#kx-o .kx-g,#ks-o .ks-g{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:4px auto 14px}
+#ks-o .ks-k{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:20px;font-weight:700;color:#fff;letter-spacing:.03em;word-break:break-all;padding-right:38px}
+#ks-o .ks-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+#ks-o .ks-p{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;background:rgba(48,209,88,.16);color:#30d158}
+#ks-o .ks-p.r{background:rgba(255,69,58,.16);color:#ff453a}
+#ks-o .ks-p.o{background:rgba(255,255,255,.12);color:rgba(235,235,245,.65)}
+#ks-o .ks-sec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:13px 14px;margin-bottom:12px}
+#ks-o .ks-l{font-size:11px;font-weight:700;color:rgba(235,235,245,.52);margin:0 0 9px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+#ks-o .ks-r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:.5px solid rgba(255,255,255,.07);font-size:14px;color:#fff;align-items:center}
+#ks-o .ks-r:last-child{border-bottom:none;padding-bottom:0}
+#ks-o .ks-r span{color:rgba(235,235,245,.52)}
+#ks-o .ks-r b{font-weight:600;text-align:right;word-break:break-word}
+#ks-o .ks-x{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+#ks-o button{border:0;border-radius:999px;padding:11px 10px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.11);cursor:pointer;transition:.15s}
+#ks-o button:active{transform:scale(.96)}
+#ks-o button:disabled{opacity:.45}
+#ks-o .ks-x button{background:rgba(10,132,255,.18);color:#64d2ff}
+#ks-o .ks-x button.lf{background:rgba(48,209,88,.16);color:#30d158}
+#ks-o .ks-row{display:flex;gap:8px;align-items:center}
+#ks-o .ks-row input,#ks-o .ks-row select,#ks-o .ks-in{flex:1;min-width:0;height:42px;border-radius:12px!important;border:1px solid rgba(255,255,255,.11)!important;background:rgba(255,255,255,.07)!important;color:#fff!important;padding:0 12px;font-size:14px;box-sizing:border-box}
+#ks-o .ks-row button.pr,#ks-o .pr{background:#0a84ff!important;color:#fff!important}
+#ks-o .ks-row button.dg,#ks-o .dg{background:rgba(255,69,58,.18)!important;color:#ff453a!important}
+#ks-o .ks-dev{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:.5px solid rgba(255,255,255,.07)}
+#ks-o .ks-dev:last-child{border-bottom:none}
+#ks-o .ks-dev-i{min-width:0;flex:1}
+#ks-o .ks-dev-i b{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:#fff;word-break:break-all}
+#ks-o .ks-dev-i span{display:block;font-size:11px;color:var(--m);margin-top:2px}
+#ks-o .ks-dev button{flex:none;padding:6px 11px;font-size:12px;background:rgba(255,69,58,.16);color:#ff453a}
+#ks-o .ks-step{display:flex;align-items:center;gap:8px}
+#ks-o .ks-step button{width:40px;height:40px;padding:0;font-size:18px;flex:none}
+#ks-o .ks-step input{width:70px;flex:none;text-align:center;font-weight:700;height:40px;border-radius:12px!important;border:1px solid rgba(255,255,255,.11)!important;background:rgba(255,255,255,.07)!important;color:#fff!important;font-size:15px}
+#ks-o textarea{width:100%;box-sizing:border-box;min-height:92px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:12px;color:#fff;font-size:14px;font-family:inherit;resize:vertical}
+#ks-o .ks-b{display:flex;gap:8px;margin-top:10px}
+#ks-o .ks-b button{flex:1;padding:12px}
+#ks-o .ks-empty{font-size:13px;color:var(--m);text-align:center;padding:10px 0}
+#kx-o .kx-s h3{font-size:21px;margin:0 0 6px;color:#fff}
+#kx-o .kx-s p{color:rgba(235,235,245,.65);font-size:14px;margin:0 0 12px;line-height:1.45}
+#kx-o .kx-s label{display:block;font-size:12px;font-weight:600;color:rgba(235,235,245,.55);margin:10px 0 6px}
+#kx-o .kx-s input,#kx-o .kx-s select{width:100%;height:46px;box-sizing:border-box;padding:0 14px;font-size:15px}
+#kx-o .kx-b{width:100%;margin-top:14px;padding:14px;border:none;border-radius:999px;font-size:16px;font-weight:600;color:#fff;background:#0a84ff;cursor:pointer}
+#kx-o .kx-b.r{background:#ff453a}
+#kx-o .kx-b.x{background:rgba(255,255,255,.1);margin-top:8px}
+#kx-o .kx-e{color:#ff453a;font-size:13px;margin-top:10px;word-break:break-word}
+/* ===== /FULL KEY MANAGER CSS ===== */
+
+
 
 /* ===== CONTROL TAB ===== */
 #ab-cc{display:block}
@@ -319,32 +420,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#0a8
 #ab-cc .cc-q svg{width:24px;height:24px}
 /* ===== /CONTROL TAB ===== */
 
-/* ===== KEY SHEET ===== */
-#ks-o{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:flex-end;transition:opacity .2s}
-#ks-o.out{opacity:0}
-#ks-o .ks{width:100%;max-height:90%;overflow:auto;background:#1c1c1e;border-radius:30px 30px 0 0;border:1px solid rgba(255,255,255,.10);border-bottom:none;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 22px);animation:ksUp .34s cubic-bezier(.2,.8,.2,1)}
-@keyframes ksUp{from{transform:translateY(100%)}to{transform:none}}
-#ks-o .ks-g{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:4px auto 16px}
-#ks-o .ks-k{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:22px;font-weight:700;color:#fff;letter-spacing:.04em;word-break:break-all}
-#ks-o .ks-p{display:inline-block;margin:10px 0 6px;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(48,209,88,.16);color:#30d158}
-#ks-o .ks-p.r{background:rgba(255,69,58,.16);color:#ff453a}
-#ks-o .ks-p.o{background:rgba(255,255,255,.12);color:rgba(235,235,245,.6)}
-#ks-o .ks-i{background:rgba(255,255,255,.06);border-radius:20px;padding:4px 16px;margin:10px 0 16px}
-#ks-o .ks-r{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:.5px solid rgba(255,255,255,.08);font-size:16px;color:#fff}
-#ks-o .ks-r:last-child{border-bottom:none}
-#ks-o .ks-r span{color:rgba(235,235,245,.5)}
-#ks-o .ks-r b{font-weight:600;text-align:right}
-#ks-o .ks-l{font-size:13px;font-weight:600;color:rgba(235,235,245,.5);margin:6px 0 8px;letter-spacing:.02em}
-#ks-o .ks-x{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-#ks-o button{border:none;border-radius:999px;padding:14px 8px;font-size:16px;font-weight:600;color:#fff;background:rgba(255,255,255,.12)}
-#ks-o button:active{transform:scale(.96)}
-#ks-o .ks-x button{background:rgba(10,132,255,.18);color:#0a84ff}
-#ks-o textarea{width:100%;box-sizing:border-box;min-height:104px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:14px;color:#fff;font-size:16px;font-family:inherit;resize:none}
-#ks-o .ks-b{display:flex;gap:10px;margin-top:12px}
-#ks-o .ks-b button{flex:1}
-#ks-o .ks-b .pr{background:#0a84ff;box-shadow:0 8px 24px rgba(10,132,255,.35)}
-.kc{cursor:pointer}
-/* ===== /KEY SHEET ===== */
+
 
 /* ===== SEARCH STUDIO ===== */
 /* bugfix: users/referrals content visible */
@@ -551,64 +627,592 @@ $("act").innerHTML=rows.length?rows.map(x=>'<div class="row"><span>'+esc(x.messa
 loadOverview();
 
 
+/* ===== UNIFIED FULL KEY MANAGER JS ===== */
 if($("v-keys")){
-const K={rows:[],q:""};
+const K={
+  rows:[],
+  devices:{},   // key_id -> array of {id,device_id,first_seen,last_seen}
+  users:[],     // [{id,username,status}]
+  userMap:{},   // id -> username
+  q:"",
+  filter:"all",
+  sort:"newest",
+  mode:"auto",  // "auto" | "custom"
+  selecting:false,
+  selected:new Set(),
+  lastGen:[],
+  loading:false
+};
+
 function __oldToast(m){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2400)}
 function ask(msg,ok){return new Promise(res=>{let m=$("mod");if(!m){m=document.createElement("div");m.id="mod";document.body.appendChild(m)}
 m.innerHTML='<div class="card"><p style="margin:0 0 18px;font-size:16px">'+esc(msg)+'</p><div class="ka"><button id="m-no">Cancel</button><button class="dg" id="m-ok">'+esc(ok)+'</button></div></div>';
 m.classList.add("on");const done=v=>{m.classList.remove("on");res(v)};$("m-no").onclick=()=>done(false);$("m-ok").onclick=()=>done(true)})}
-function mk(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=crypto.getRandomValues(new Uint8Array(16));let s="";for(let i=0;i<16;i++){s+=A[b[i]%32];if(i%4===3&&i<15)s+="-"}return s}
-function st(k){return(k.expires_at&&new Date(k.expires_at)<new Date())?"expired":k.status}
-function log(m){api("/activity",{method:"POST",body:JSON.stringify({message:m})}).catch(()=>{})}
-async function copyKey(k){try{await navigator.clipboard.writeText(k)}catch(e){const t=document.createElement("textarea");t.value=k;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}toast("Waa la koobiyeeyay")}
-function renderKeys(){const el=$("k-list");
-const rows=K.rows.filter(r=>!K.q||r.key.includes(K.q));
-if(!K.rows.length){el.innerHTML='<div class="card empty"><b>Wali key ma jiraan</b>Samee kii ugu horreeyay kor ku yaal.</div>';return}
-if(!rows.length){el.innerHTML='<div class="card empty"><b>Waxba lama helin</b>Isku day raadin kale.</div>';return}
-el.innerHTML=rows.map(r=>{const s=st(r);
-return '<div class="card kc"><div class="kk">'+esc(r.key)+'</div><div class="km"><span class="bd '+s+'">'+s+'</span><span>'+(r.expires_at?new Date(r.expires_at).toLocaleDateString([],{day:"numeric",month:"short",year:"numeric"}):"Lifetime")+'</span><span>'+r.device_limit+' device(s)</span></div>'
-+'<div class="ka"><button data-a="copy" data-id="'+r.id+'">Copy</button><button data-a="toggle" data-id="'+r.id+'">'+(r.status==="active"?"Deactivate":"Activate")+'</button><button class="dg" data-a="del" data-id="'+r.id+'">Delete</button></div></div>'}).join("")}
-async function act(a,id){const r=K.rows.find(x=>x.id===id);if(!r)return;
-if(a==="copy")return copyKey(r.key);
-try{
-if(a==="toggle"){const ns=r.status==="active"?"inactive":"active";
-const x=await api("/license_keys?id=eq."+id,{method:"PATCH",body:JSON.stringify({status:ns})});if(!x.ok)throw 0;
-r.status=ns;renderKeys();toast(ns==="active"?"Waa la activate gareeyay":"Waa la deactivate gareeyay");loadOverview()}
-if(a==="del"){if(!await ask("Ma hubtaa inaad tirtirto "+r.key+"?","Delete"))return;
-const x=await api("/license_keys?id=eq."+id,{method:"DELETE"});if(!x.ok)throw 0;
-K.rows=K.rows.filter(y=>y.id!==id);renderKeys();toast("Waa la tirtiray");log("Key la tirtiray");loadOverview()}
-}catch(e){if(!(e&&e.message==="auth"))toast("Khalad: isku day mar kale")}}
+function log(m){api("/activity",{method:"POST",body:JSON.stringify({message:String(m).slice(0,200)})}).catch(()=>{});try{const l=JSON.parse(localStorage.getItem("ab_audit")||"[]");l.unshift({t:new Date().toISOString(),a:String(m).slice(0,120)});localStorage.setItem("ab_audit",JSON.stringify(l.slice(0,100)))}catch(e){}}
+async function copyKey(k,msg){try{await navigator.clipboard.writeText(k)}catch(e){const t=document.createElement("textarea");t.value=k;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}toast(msg||"Waa la koobiyeeyay")}
+
+function mkKey(prefix){
+  const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const p=String(prefix||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16);
+  const b=crypto.getRandomValues(new Uint8Array(16));
+  const seg=(off,n)=>{let s="";for(let i=0;i<n;i++)s+=A[b[off+i]%32];return s};
+  if(p){
+    return (p+"-"+seg(0,4)+"-"+seg(4,4)+"-"+seg(8,4)).slice(0,40);
+  }
+  return seg(0,4)+"-"+seg(4,4)+"-"+seg(8,4)+"-"+seg(12,4);
+}
+function fmtDate(t){return t?new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"Lifetime"}
+function fmtShort(t){return t?new Date(t).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"—"}
+function expMs(k){return k.expires_at?new Date(k.expires_at).getTime():null}
+function keyState(k){const e=expMs(k);if(e!==null&&e<Date.now())return"expired";return(k.status==="active"?"active":"inactive")}
+function devLimit(k){return Math.max(1,parseInt(k.device_limit||k.max_devices||1)||1)}
+function devUsed(k){return(K.devices[k.id]||[]).length}
+function relExp(k){
+  const e=expMs(k);if(e===null)return"Lifetime";
+  const diff=e-Date.now(),d=Math.ceil(Math.abs(diff)/864e5);
+  if(diff<0)return d===0?"Expired today":"Expired "+d+"d ago";
+  if(diff<864e5){const h=Math.max(1,Math.ceil(diff/36e5));return h+"h left"}
+  return d+"d left";
+}
+function unameOf(id){return id?(K.userMap[id]||String(id).slice(0,8)+"…"):""}
+
+function closeModals(){["kx-o","ks-o"].forEach(id=>{const o=$(id);if(o)o.remove()})}
+function openKxSheet(html){
+  closeModals();
+  const o=document.createElement("div");o.id="kx-o";
+  o.innerHTML='<div class="kx-s"><div class="kx-g"></div>'+html+'</div>';
+  o.onclick=e=>{if(e.target===o)o.remove()};
+  document.body.appendChild(o);
+  return o.firstChild;
+}
+
+function getFiltered(){
+  const now=Date.now(),wk=now+7*864e5,q=K.q;
+  let list=K.rows.filter(r=>{
+    const s=keyState(r),e=expMs(r);
+    if(K.filter==="active"&&s!=="active")return false;
+    if(K.filter==="expired"&&s!=="expired")return false;
+    if(K.filter==="disabled"&&s!=="inactive")return false;
+    if(K.filter==="unassigned"&&r.assigned_to)return false;
+    if(K.filter==="soon"&&!(s==="active"&&e!==null&&e>=now&&e<=wk))return false;
+    if(K.filter==="lifetime"&&e!==null)return false;
+    if(q){
+      const hay=(r.key+" "+unameOf(r.assigned_to)+" "+(r.note||"")+" "+(r.assigned_to||"")).toUpperCase();
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  });
+  if(K.sort==="expiring"){
+    list.sort((a,b)=>(expMs(a)??9e15)-(expMs(b)??9e15));
+  }else if(K.sort==="devices"){
+    list.sort((a,b)=>devUsed(b)-devUsed(a));
+  }else{
+    list.sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime());
+  }
+  return list;
+}
+
+function chipCounts(){
+  const now=Date.now(),wk=now+7*864e5;
+  const c={all:K.rows.length,active:0,expired:0,disabled:0,unassigned:0,soon:0,lifetime:0};
+  K.rows.forEach(r=>{
+    const s=keyState(r),e=expMs(r);
+    if(s==="active")c.active++;
+    if(s==="expired")c.expired++;
+    if(s==="inactive")c.disabled++;
+    if(!r.assigned_to)c.unassigned++;
+    if(s==="active"&&e!==null&&e>=now&&e<=wk)c.soon++;
+    if(e===null)c.lifetime++;
+  });
+  return c;
+}
+
+function renderChips(){
+  const box=$("k-chips");if(!box)return;
+  const c=chipCounts();
+  const items=[
+    ["all","All",c.all],
+    ["active","Active",c.active],
+    ["soon","Soon",c.soon],
+    ["expired","Expired",c.expired],
+    ["disabled","Disabled",c.disabled],
+    ["unassigned","Free",c.unassigned],
+    ["lifetime","Lifetime",c.lifetime]
+  ];
+  box.innerHTML=items.map(([id,lab,n])=>'<button type="button" class="km-chip'+(K.filter===id?" on":"")+'" data-f="'+id+'">'+lab+'<span>'+n+'</span></button>').join("");
+}
+
+function renderBulkBar(visible){
+  const bar=$("k-bulk");if(!bar)return;
+  const n=K.selected.size;
+  bar.classList.toggle("on",K.selecting);
+  if(!K.selecting)return;
+  $("k-sel-cnt").textContent=n+" selected";
+  $("k-sel-all").textContent=(visible.length&&visible.every(r=>K.selected.has(r.id)))?"Unselect all":"Select all ("+visible.length+")";
+}
+
+function renderKeys(){
+  const v=$("v-keys");if(!v)return;
+  v.classList.toggle("selecting",K.selecting);
+  renderChips();
+  const rows=getFiltered();
+  $("k-count").textContent=rows.length+" / "+K.rows.length+" keys";
+  renderBulkBar(rows);
+  const el=$("k-list");
+  if(!K.rows.length){el.innerHTML='<div class="card empty"><b>Wali key ma jiraan</b>Samee kii ugu horreeyay kor ku yaal.</div>';return}
+  if(!rows.length){el.innerHTML='<div class="card empty"><b>Waxba lama helin</b>Beddel filter-ka ama raadinta.</div>';return}
+  const now=Date.now(),wk=now+7*864e5;
+  el.innerHTML=rows.map(r=>{
+    const s=keyState(r),e=expMs(r),used=devUsed(r),lim=devLimit(r),un=unameOf(r.assigned_to);
+    const isSoon=(s==="active"&&e!==null&&e>=now&&e<=wk);
+    const isSel=K.selected.has(r.id);
+    return '<div class="card kc'+(isSel?" sel":"")+'" data-id="'+r.id+'">'
+      +'<div class="kc-top"><span class="kc-cb">'+(isSel?"\u2713":"")+'</span><div class="kk">'+esc(r.key)+'</div></div>'
+      +'<div class="km">'
+        +'<span class="bd '+s+'">'+(s==="inactive"?"disabled":s)+'</span>'
+        +'<span class="km-pill'+(isSoon?" warn":"")+'">'+esc(relExp(r))+'</span>'
+        +'<span class="km-pill'+(used>=lim&&used>0?" d":"")+'">'+used+'/'+lim+' dev</span>'
+        +(un?'<span class="km-pill u">@'+esc(un)+'</span>':"")
+      +'</div>'
+      +(r.note?'<div class="km-note">'+esc(r.note)+'</div>':"")
+      +'<div class="ka">'
+        +'<button type="button" data-a="copy" data-id="'+r.id+'">Copy</button>'
+        +'<button type="button" data-a="open" data-id="'+r.id+'">Manage</button>'
+        +'<button type="button" data-a="toggle" data-id="'+r.id+'">'+(r.status==="active"?"Off":"On")+'</button>'
+        +'<button type="button" class="dg" data-a="del" data-id="'+r.id+'">Del</button>'
+      +'</div></div>';
+  }).join("");
+}
+
+function downloadCsv(rows){
+  if(!rows.length){toast("Wax key ah ma jiraan");return}
+  const head=["key","status","expires_at","device_used","device_limit","username","note","created_at"];
+  const q=v=>{v=v==null?"":String(v);return'"'+v.replace(/"/g,'""')+'"'};
+  const lines=[head.join(",")].concat(rows.map(r=>[
+    q(r.key),q(keyState(r)),q(r.expires_at||"Lifetime"),q(devUsed(r)),q(devLimit(r)),
+    q(unameOf(r.assigned_to)),q(r.note||""),q(r.created_at||"")
+  ].join(",")));
+  const u=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
+  const a=document.createElement("a");a.href=u;a.download="abdi-keys-"+new Date().toISOString().slice(0,10)+".csv";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+  toast(rows.length+" keys CSV waa la soo dejiyay");
+}
+
+function afterChange(){
+  renderKeys();
+  try{loadOverview()}catch(e){}
+  try{if(typeof loadUsers==="function"&&$("v-users")&&$("v-users").classList.contains("on"))loadUsers()}catch(e){}
+}
+
+async function loadKeys(){
+  if(K.loading)return;K.loading=true;
+  const el=$("k-list");
+  if(el&&!K.rows.length)el.innerHTML='<div class="card empty">Loading…</div>';
+  try{
+    const [rk,rd,ru]=await Promise.all([
+      api("/license_keys?select=*&order=created_at.desc&limit=2000"),
+      api("/key_devices?select=id,key_id,device_id,first_seen,last_seen&order=last_seen.desc&limit=5000"),
+      api("/profiles?select=id,username,status&order=username.asc&limit=1000")
+    ]);
+    if(!rk.ok)throw new Error("keys "+rk.status);
+    K.rows=await rk.json();
+    const devs=rd.ok?await rd.json():[];
+    const dmap={};
+    if(Array.isArray(devs)){devs.forEach(d=>{if(!dmap[d.key_id])dmap[d.key_id]=[];dmap[d.key_id].push(d)})}
+    K.devices=dmap;
+    const users=ru.ok?await ru.json():[];
+    K.users=Array.isArray(users)?users:[];
+    const umap={};K.users.forEach(u=>{umap[u.id]=u.username});K.userMap=umap;
+    // Prune stale selections
+    const validIds=new Set(K.rows.map(r=>r.id));
+    K.selected.forEach(id=>{if(!validIds.has(id))K.selected.delete(id)});
+    renderKeys();
+  }catch(e){
+    if(!(e&&e.message==="auth")&&el)el.innerHTML='<div class="card empty"><b>Khalad</b>Keys lama soo qaadin.</div>';
+  }finally{K.loading=false}
+}
+window.abReloadKeys=loadKeys;
+
+function renderGenResult(){
+  const box=$("k-res");if(!box)return;
+  if(!K.lastGen.length){box.style.display="none";return}
+  box.style.display="block";
+  box.innerHTML='<div class="km-res-h"><span>'+K.lastGen.length+' key waa la sameeyay</span><button type="button" id="k-res-x" style="border:0;background:none;color:#8e8e93;font-size:16px;cursor:pointer">\u00d7</button></div>'
+    +'<div class="km-res-list">'+K.lastGen.map(esc).join("<br>")+'</div>'
+    +'<div class="km-res-acts"><button type="button" class="pr" id="k-res-cp">Copy all</button><button type="button" id="k-res-sh">Share</button></div>';
+  $("k-res-x").onclick=()=>{K.lastGen=[];box.style.display="none"};
+  $("k-res-cp").onclick=()=>copyKey(K.lastGen.join("\n"),K.lastGen.length+" keys waa la koobiyeeyay");
+  $("k-res-sh").onclick=()=>{const t=K.lastGen.join("\n");if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyKey(t)};
+}
+
 async function genKeys(){
-const days=+$("k-days").value,dev=Math.max(1,Math.min(100,+$("k-dev").value||1)),qty=Math.max(1,Math.min(50,+$("k-qty").value||1));
-const b=$("k-gen");b.disabled=true;b.textContent="Waa la sameynayaa…";
-const exp=days?new Date(Date.now()+days*864e5).toISOString():null;
-const body=Array.from({length:qty},()=>({key:mk(),expires_at:exp,device_limit:dev}));
-try{const x=await api("/license_keys",{method:"POST",body:JSON.stringify(body),headers:{Prefer:"return=representation"}});
-if(!x.ok)throw 0;const n=await x.json();K.rows=n.concat(K.rows);renderKeys();toast(qty+" key waa la sameeyay");log(qty+" key cusub la sameeyay");loadOverview()}
-catch(e){if(!(e&&e.message==="auth"))toast("Khalad: key lama sameynin")}
-b.disabled=false;b.textContent="Generate"}
-async function loadKeys(){$("k-list").innerHTML='<div class="card empty">Loading…</div>';
-try{const x=await api("/license_keys?select=*&order=created_at.desc&limit=500");if(!x.ok)throw 0;K.rows=await x.json();renderKeys()}
-catch(e){if(!(e&&e.message==="auth"))$("k-list").innerHTML='<div class="card empty"><b>Khalad</b>Keys lama soo qaadin.</div>'}}
-$("v-keys").innerHTML='<div class="card"><h3 style="margin:0 0 14px">Generate keys</h3><div class="fg">'
-+'<label>Duration<input type="hidden" id="k-days" value="30"><button type="button" class="sel" id="k-dbtn"><span id="k-dtxt">30 days</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></label>'
-+'<label>Devices<input id="k-dev" type="number" min="1" max="100" value="1"></label>'
-+'<label>Quantity<input id="k-qty" type="number" min="1" max="50" value="1"></label></div>'
-+'<button class="pbtn" id="k-gen">Generate</button></div>'
-+'<div class="sec"><input class="srch" id="k-q" placeholder="Search keys…" autocomplete="off"><div id="k-list"></div></div>';
-function pick(title,opts,cur){return new Promise(res=>{let s=$("sheet");if(!s){s=document.createElement("div");s.id="sheet";document.body.appendChild(s)}
-s.innerHTML='<div class="sh"><div class="g"><div class="t">'+esc(title)+'</div>'+opts.map(o=>{const c=String(o[0])===String(cur);return '<button data-v="'+o[0]+'" class="'+(c?"cur":"")+'"><span>'+esc(o[1])+'</span><span>'+(c?"\u2713":"")+'</span></button>'}).join("")+'</div><div class="g"><button class="cl" style="justify-content:center;font-weight:600">Cancel</button></div></div>';
-s.classList.add("on");requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("show")));
-const done=v=>{s.classList.remove("show");setTimeout(()=>s.classList.remove("on"),380);res(v)};
-s.onclick=e=>{const b=e.target.closest("button");if(b)done(b.classList.contains("cl")?null:b.dataset.v);else if(e.target===s)done(null)}})}
-const DUR=[["0","Lifetime"],["1","1 day"],["7","7 days"],["30","30 days"],["90","90 days"],["365","1 year"]];
-$("k-dbtn").onclick=async()=>{const v=await pick("Muddo",DUR,$("k-days").value);
-if(v!==null){$("k-days").value=v;$("k-dtxt").textContent=DUR.find(x=>x[0]===v)[1]}};
+  const er=$("k-err");er.textContent="";
+  const rawDays=$("k-days").value;
+  const days=rawDays==="custom"?Math.max(1,parseInt($("k-cdays").value)||1):parseInt(rawDays)||0;
+  const dev=Math.max(1,Math.min(100,parseInt($("k-dev").value)||1));
+  const note=($("k-note").value||"").trim()||null;
+  const exp=days>0?new Date(Date.now()+days*864e5).toISOString():null;
+  const b=$("k-gen");
+  let body=[];
+
+  if(K.mode==="custom"){
+    const key=($("k-custom").value||"").toUpperCase().replace(/[^A-Z0-9\-_]/g,"").trim();
+    if(key.length<8||key.length>40){
+      er.textContent="Key-ga custom-ka ah waa inuu ahaadaa 8 ilaa 40 xaraf (validate_key shardi).";
+      return;
+    }
+    if(K.rows.some(r=>r.key.toUpperCase()===key)){
+      er.textContent="Key-gan hore ayuu u jiray.";return;
+    }
+    body=[{key,status:"active",expires_at:exp,device_limit:dev,max_devices:dev,note}];
+  }else{
+    const qty=Math.max(1,Math.min(50,parseInt($("k-qty").value)||1));
+    const prefix=$("k-pref").value||"";
+    const seen=new Set(K.rows.map(r=>r.key.toUpperCase()));
+    while(body.length<qty){
+      const key=mkKey(prefix);
+      if(!seen.has(key)){seen.add(key);body.push({key,status:"active",expires_at:exp,device_limit:dev,max_devices:dev,note})}
+    }
+  }
+
+  b.disabled=true;b.textContent="Waa la sameynayaa…";
+  try{
+    const x=await api("/license_keys",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify(body)});
+    if(!x.ok){
+      const t=await x.text();
+      er.textContent=/duplicate|unique/i.test(t)?"Key-gan hore ayuu u jiray.":"Khalad "+x.status+": "+t.slice(0,180);
+    }else{
+      const created=await x.json();
+      K.rows=created.concat(K.rows);
+      K.lastGen=created.map(r=>r.key);
+      if(K.mode==="custom")$("k-custom").value="";
+      $("k-note").value="";
+      renderGenResult();
+      toast(created.length+" key waa la sameeyay");
+      log(created.length+" key cusub ("+(days?days+"d":"Lifetime")+", "+dev+" dev)");
+      afterChange();
+    }
+  }catch(e){if(!(e&&e.message==="auth"))er.textContent="Khalad: "+String(e).slice(0,160)}
+  b.disabled=false;b.textContent="Generate";
+}
+
+function shareMsg(r){
+  const l=["\ud83d\udd11 Key-gaaga:",r.key];
+  l.push("","\u23f3 Muddo: "+(r.expires_at?fmtDate(r.expires_at):"Lifetime"));
+  l.push("\ud83d\udcf1 Devices: "+devLimit(r));
+  if(r.note)l.push("\ud83d\udcdd "+r.note);
+  l.push("","Mahadsanid! \ud83d\ude4f");
+  return l.join("\n");
+}
+
+async function patchKey(r,patch,msg,logMsg){
+  const x=await api("/license_keys?id=eq."+encodeURIComponent(r.id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(patch)});
+  if(!x.ok){const t=await x.text();throw new Error(x.status+" "+t.slice(0,140))}
+  Object.assign(r,patch);
+  if(msg)toast(msg);
+  if(logMsg)log(logMsg);
+  afterChange();
+}
+
+async function openKeySheet(keyOrId){
+  closeModals();
+  const o=document.createElement("div");o.id="ks-o";
+  o.innerHTML='<div class="ks"><div class="ks-g"></div><div class="ks-empty">Loading…</div></div>';
+  o.onclick=e=>{if(e.target===o){o.classList.add("out");setTimeout(()=>o.remove(),180)}};
+  document.body.appendChild(o);
+
+  try{
+    let r=K.rows.find(x=>x.id===keyOrId||x.key===keyOrId);
+    if(!r){
+      const q=await api("/license_keys?select=*&key=eq."+encodeURIComponent(keyOrId)+"&limit=1");
+      const j=await q.json();
+      if(!Array.isArray(j)||!j.length){o.remove();toast("Key lama helin");return}
+      r=j[0];
+    }
+    // Always fetch fresh devices & ensure users loaded
+    const [rd,ru]=await Promise.all([
+      api("/key_devices?select=id,key_id,device_id,first_seen,last_seen&key_id=eq."+encodeURIComponent(r.id)+"&order=last_seen.desc"),
+      K.users.length?Promise.resolve(null):api("/profiles?select=id,username,status&order=username.asc&limit=1000")
+    ]);
+    if(rd.ok){K.devices[r.id]=await rd.json()}
+    if(ru&&ru.ok){K.users=await ru.json();K.users.forEach(u=>{K.userMap[u.id]=u.username})}
+
+    const renderSheet=()=>{
+      if(!$("ks-o"))return;
+      const s=keyState(r),devs=K.devices[r.id]||[],lim=devLimit(r),un=unameOf(r.assigned_to);
+      const pill=s==="expired"?'<span class="ks-p r">Expired</span>':(s==="active"?'<span class="ks-p">Active</span>':'<span class="ks-p o">Disabled</span>');
+      const dval=r.expires_at?new Date(r.expires_at).toISOString().slice(0,10):"";
+      const uOpts='<option value="">— Unassigned —</option>'+K.users.map(u=>'<option value="'+u.id+'"'+(r.assigned_to===u.id?" selected":"")+'>@'+esc(u.username)+(u.status!=="active"?" ("+u.status+")":"")+'</option>').join("");
+      const devHtml=devs.length?devs.map(d=>'<div class="ks-dev"><div class="ks-dev-i"><b>'+esc(d.device_id)+'</b><span>First: '+fmtShort(d.first_seen)+' \u00b7 Last: '+fmtShort(d.last_seen)+'</span></div><button type="button" data-rmdev="'+d.id+'">Remove</button></div>').join(""):'<div class="ks-empty">Wali wax device ah laguma isticmaalin.</div>';
+
+      o.innerHTML='<div class="ks"><div class="ks-g"></div>'
+        +'<button type="button" class="ab-x" id="ks-x" aria-label="Close">\u00d7</button>'
+        +'<div class="ks-k">'+esc(r.key)+'</div>'
+        +'<div class="ks-pills">'+pill+'<span class="km-pill">'+esc(relExp(r))+'</span><span class="km-pill">'+devs.length+'/'+lim+' devices</span>'+(un?'<span class="km-pill u">@'+esc(un)+'</span>':"")+'</div>'
+        +'<div class="ks-b" style="margin:0 0 12px"><button type="button" id="ks-cpkey">Copy Key</button><button type="button" id="ks-tog" class="'+(r.status==="active"?"dg":"pr")+'">'+(r.status==="active"?"Deactivate":"Activate")+'</button></div>'
+
+        +'<div class="ks-sec"><div class="ks-l"><span>Expiry & Duration</span><span>'+esc(fmtDate(r.expires_at))+'</span></div>'
+        +'<div class="ks-x"><button type="button" data-ext="1">+1d</button><button type="button" data-ext="7">+7d</button><button type="button" data-ext="30">+30d</button><button type="button" data-ext="90">+90d</button><button type="button" data-ext="365">+1y</button><button type="button" class="lf" id="ks-lf">Lifetime</button></div>'
+        +'<div class="ks-row"><input type="date" id="ks-date" value="'+dval+'"><button type="button" class="pr" id="ks-sdate" style="flex:none;padding:0 16px">Set Date</button></div></div>'
+
+        +'<div class="ks-sec"><div class="ks-l"><span>Devices (HWID)</span><span>'+devs.length+' / '+lim+' used</span></div>'
+        +'<div class="ks-row" style="justify-content:space-between;margin-bottom:10px"><div class="ks-step"><button type="button" id="ks-dm">\u2212</button><input type="number" id="ks-dl" min="1" max="100" value="'+lim+'"><button type="button" id="ks-dp">+</button></div><button type="button" class="pr" id="ks-sd" style="flex:none;padding:0 16px">Save Limit</button></div>'
+        +devHtml
+        +(devs.length?'<button type="button" class="dg" id="ks-rst" style="width:100%;margin-top:10px">Reset All Devices ('+devs.length+')</button>':"")+'</div>'
+
+        +'<div class="ks-sec"><div class="ks-l">User & Note</div>'
+        +'<div class="ks-row" style="margin-bottom:8px"><select id="ks-usr">'+uOpts+'</select><button type="button" class="pr" id="ks-su" style="flex:none;padding:0 16px">Assign</button></div>'
+        +'<div class="ks-row"><input type="text" id="ks-note" maxlength="200" placeholder="Note / magaca macmiilka…" value="'+esc(r.note||"")+'"><button type="button" class="pr" id="ks-sn" style="flex:none;padding:0 16px">Save</button></div></div>'
+
+        +'<div class="ks-sec"><div class="ks-l">Share Message</div>'
+        +'<textarea id="ks-msg">'+esc(shareMsg(r))+'</textarea>'
+        +'<div class="ks-b"><button type="button" id="ks-mc">Copy</button><button type="button" class="pr" id="ks-ms">Share</button></div></div>'
+
+        +'<button type="button" class="dg" id="ks-del" style="width:100%;padding:13px">Delete Key Permanently</button>'
+        +'</div>';
+
+      const shut=()=>{o.classList.add("out");setTimeout(()=>o.remove(),180)};
+      $("ks-x").onclick=shut;
+      $("ks-cpkey").onclick=()=>copyKey(r.key);
+      $("ks-tog").onclick=async()=>{
+        const ns=r.status==="active"?"inactive":"active";
+        try{await patchKey(r,{status:ns},ns==="active"?"Waa la activate gareeyay":"Waa la deactivate gareeyay","Key "+r.key.slice(0,4)+"-**** → "+ns);renderSheet()}catch(e){toast("Khalad: "+e.message)}
+      };
+      o.querySelectorAll("[data-ext]").forEach(btn=>btn.onclick=async()=>{
+        const d=+btn.dataset.ext,base=r.expires_at?Math.max(Date.now(),new Date(r.expires_at).getTime()):Date.now();
+        const nv=new Date(base+d*864e5).toISOString();
+        try{await patchKey(r,{expires_at:nv},"+"+d+" days","Key "+r.key.slice(0,4)+"-**** +"+d+"d");renderSheet()}catch(e){toast("Khalad: "+e.message)}
+      });
+      $("ks-lf").onclick=async()=>{
+        try{await patchKey(r,{expires_at:null},"Lifetime la dhigay","Key "+r.key.slice(0,4)+"-**** → Lifetime");renderSheet()}catch(e){toast("Khalad: "+e.message)}
+      };
+      $("ks-sdate").onclick=async()=>{
+        const v=$("ks-date").value;if(!v){toast("Dooro taariikh");return}
+        const nv=new Date(v+"T23:59:59.000Z").toISOString();
+        try{await patchKey(r,{expires_at:nv},"Expiry la cusboonaysiiyay","Key "+r.key.slice(0,4)+"-**** expiry → "+v);renderSheet()}catch(e){toast("Khalad: "+e.message)}
+      };
+      $("ks-dm").onclick=()=>{$("ks-dl").value=Math.max(1,(parseInt($("ks-dl").value)||1)-1)};
+      $("ks-dp").onclick=()=>{$("ks-dl").value=Math.min(100,(parseInt($("ks-dl").value)||1)+1)};
+      $("ks-sd").onclick=async()=>{
+        const lim2=Math.max(1,Math.min(100,parseInt($("ks-dl").value)||1));
+        try{await patchKey(r,{device_limit:lim2,max_devices:lim2},"Device limit → "+lim2,"Key "+r.key.slice(0,4)+"-**** dev limit → "+lim2);renderSheet()}catch(e){toast("Khalad: "+e.message)}
+      };
+      o.querySelectorAll("[data-rmdev]").forEach(btn=>btn.onclick=async()=>{
+        const did=btn.dataset.rmdev;
+        if(!await ask("Ma hubtaa inaad qalabkan ka saarto key-ga?","Remove"))return;
+        try{
+          const x=await api("/key_devices?id=eq."+encodeURIComponent(did),{method:"DELETE",headers:{Prefer:"return=minimal"}});
+          if(!x.ok)throw new Error(x.status);
+          K.devices[r.id]=(K.devices[r.id]||[]).filter(d=>String(d.id)!==String(did));
+          toast("Device waa la saaray");log("Device laga saaray "+r.key.slice(0,4)+"-****");afterChange();renderSheet();
+        }catch(e){toast("Khalad: "+e.message)}
+      });
+      if($("ks-rst"))$("ks-rst").onclick=async()=>{
+        if(!await ask("Ma hubtaa inaad reset-gareyso dhammaan "+devs.length+" devices?","Reset"))return;
+        try{
+          const x=await api("/key_devices?key_id=eq."+encodeURIComponent(r.id),{method:"DELETE",headers:{Prefer:"return=minimal"}});
+          if(!x.ok)throw new Error(x.status);
+          K.devices[r.id]=[];
+          toast("Devices waa la reset-gareeyay");log("HWID reset: "+r.key.slice(0,4)+"-****");afterChange();renderSheet();
+        }catch(e){toast("Khalad: "+e.message)}
+      };
+      $("ks-su").onclick=async()=>{
+        const uid=$("ks-usr").value||null;
+        try{await patchKey(r,{assigned_to:uid},uid?"User waa la assign-gareeyay":"User waa laga saaray","Key "+r.key.slice(0,4)+"-**** user → "+(uid?unameOf(uid):"none"));renderSheet()}catch(e){toast("Khalad: "+e.message)}
+      };
+      $("ks-sn").onclick=async()=>{
+        const nv=($("ks-note").value||"").trim()||null;
+        try{await patchKey(r,{note:nv},"Note waa la kaydiyay");renderSheet()}catch(e){toast("Khalad: "+e.message)}
+      };
+      $("ks-mc").onclick=()=>copyKey($("ks-msg").value);
+      $("ks-ms").onclick=()=>{const t=$("ks-msg").value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyKey(t)};
+      $("ks-del").onclick=async()=>{
+        if(!await ask("Ma hubtaa inaad si joogto ah u tirtirto "+r.key+"?","Delete"))return;
+        try{
+          const x=await api("/license_keys?id=eq."+encodeURIComponent(r.id),{method:"DELETE",headers:{Prefer:"return=minimal"}});
+          if(!x.ok)throw new Error(x.status);
+          K.rows=K.rows.filter(y=>y.id!==r.id);delete K.devices[r.id];K.selected.delete(r.id);
+          shut();toast("Key waa la tirtiray");log("Key la tirtiray: "+r.key.slice(0,4)+"-****");afterChange();
+        }catch(e){toast("Khalad: "+e.message)}
+      };
+    };
+    renderSheet();
+  }catch(e){o.remove();toast("Khalad: key lama furin")}
+}
+window.abOpenKey=openKeySheet;
+
+async function bulkOp(op){
+  const ids=Array.from(K.selected);
+  if(!ids.length){toast("Dooro ugu yaraan 1 key");return}
+  const rows=K.rows.filter(r=>K.selected.has(r.id));
+  if(op==="copy"){copyKey(rows.map(r=>r.key).join("\n"),rows.length+" keys waa la koobiyeeyay");return}
+  if(op==="csv"){downloadCsv(rows);return}
+  try{
+    if(op==="on"||op==="off"){
+      const ns=op==="on"?"active":"inactive";
+      const inList=ids.map(encodeURIComponent).join(",");
+      const x=await api("/license_keys?id=in.("+inList+")",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:ns})});
+      if(!x.ok)throw new Error(x.status);
+      rows.forEach(r=>{r.status=ns});
+      toast(rows.length+" keys → "+ns);log(rows.length+" keys bulk "+ns);
+    }else if(op==="ext7"||op==="ext30"){
+      const d=op==="ext7"?7:30;
+      await Promise.all(rows.map(async r=>{
+        const base=r.expires_at?Math.max(Date.now(),new Date(r.expires_at).getTime()):Date.now();
+        const nv=new Date(base+d*864e5).toISOString();
+        const x=await api("/license_keys?id=eq."+encodeURIComponent(r.id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({expires_at:nv})});
+        if(!x.ok)throw new Error(x.status);
+        r.expires_at=nv;
+      }));
+      toast(rows.length+" keys +"+d+" days");log(rows.length+" keys bulk +"+d+"d");
+    }else if(op==="del"){
+      if(!await ask("Ma hubtaa inaad tirtirto "+rows.length+" keys oo la doortay?","Delete"))return;
+      for(let i=0;i<ids.length;i+=40){
+        const ch=ids.slice(i,i+40).map(encodeURIComponent).join(",");
+        const x=await api("/license_keys?id=in.("+ch+")",{method:"DELETE",headers:{Prefer:"return=minimal"}});
+        if(!x.ok)throw new Error(x.status);
+      }
+      K.rows=K.rows.filter(r=>!K.selected.has(r.id));
+      K.selected.clear();K.selecting=false;
+      toast(rows.length+" keys waa la tirtiray");log(rows.length+" keys bulk delete");
+    }
+    afterChange();
+  }catch(e){toast("Khalad: "+e.message)}
+}
+
+function openDeleteAll(){
+  if(!K.rows.length){toast("Key ma jiraan");return}
+  const s=openKxSheet('<h3>Delete all keys</h3><p>Dhammaan <b>'+K.rows.length+'</b> keys si joogto ah ayaa loo tirtirayaa.</p><label>Qor DELETE si aad u xaqiijiso</label><input id="kx-t" placeholder="DELETE" autocapitalize="characters" autocomplete="off"><div class="kx-e" id="kx-e"></div><button class="kx-b r" id="kx-go">Delete all</button><button class="kx-b x" id="kx-no">Cancel</button>');
+  s.querySelector("#kx-no").onclick=closeModals;
+  s.querySelector("#kx-go").onclick=async function(){
+    if(s.querySelector("#kx-t").value.trim().toUpperCase()!=="DELETE"){s.querySelector("#kx-e").textContent="Qor DELETE";return}
+    this.disabled=true;
+    try{
+      const x=await api("/license_keys?key=not.is.null",{method:"DELETE",headers:{Prefer:"return=minimal"}});
+      if(!x.ok)throw new Error(x.status);
+      const n=K.rows.length;K.rows=[];K.devices={};K.selected.clear();K.selecting=false;
+      closeModals();toast(n+" keys waa la tirtiray");log(n+" keys ALL deleted");afterChange();
+    }catch(e){s.querySelector("#kx-e").textContent="Khalad: "+e.message;this.disabled=false}
+  };
+}
+
+async function cleanExpired(){
+  const exp=K.rows.filter(r=>keyState(r)==="expired");
+  if(!exp.length){toast("Key dhacay ma jiro");return}
+  if(!await ask("Ma hubtaa inaad tirtirto "+exp.length+" expired key(s)?","Delete"))return;
+  try{
+    const ids=exp.map(r=>r.id);
+    for(let i=0;i<ids.length;i+=40){
+      const ch=ids.slice(i,i+40).map(encodeURIComponent).join(",");
+      const x=await api("/license_keys?id=in.("+ch+")",{method:"DELETE",headers:{Prefer:"return=minimal"}});
+      if(!x.ok)throw new Error(x.status);
+    }
+    const rm=new Set(ids);
+    K.rows=K.rows.filter(r=>!rm.has(r.id));ids.forEach(id=>{delete K.devices[id];K.selected.delete(id)});
+    toast(exp.length+" expired keys waa la tirtiray");log(exp.length+" expired keys cleaned");afterChange();
+  }catch(e){toast("Khalad: "+e.message)}
+}
+
+// Render unified UI once (no polling intervals!)
+$("v-keys").innerHTML=
+  '<div class="card km-gen">'
+    +'<div class="km-head"><h3>Generate Keys</h3><div class="km-mode"><button type="button" id="k-ma" class="on">Auto</button><button type="button" id="k-mc">Custom</button></div></div>'
+    +'<div id="k-auto-box" class="km-grid2"><label class="km-f">Prefix (optional)<input id="k-pref" class="mono" placeholder="ABDI" maxlength="16" autocapitalize="characters" autocomplete="off"></label><label class="km-f">Quantity<input id="k-qty" type="number" min="1" max="50" value="1" inputmode="numeric"></label></div>'
+    +'<div id="k-cust-box" style="display:none;margin-bottom:10px"><label class="km-f">Custom Key (8–40 chars)<input id="k-custom" class="mono" placeholder="ABDI-VIP-2026" maxlength="40" autocapitalize="characters" autocomplete="off" spellcheck="false"></label></div>'
+    +'<div class="km-grid2">'
+      +'<label class="km-f">Duration<select id="k-days"><option value="1">1 day</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option><option value="0">Lifetime</option><option value="custom">Custom days…</option></select></label>'
+      +'<label class="km-f">Devices<input id="k-dev" type="number" min="1" max="100" value="1" inputmode="numeric"></label>'
+    +'</div>'
+    +'<div id="k-cd-box" class="km-custom-days"><label class="km-f">Custom days<input id="k-cdays" type="number" min="1" max="3650" value="14" inputmode="numeric"></label></div>'
+    +'<label class="km-f" style="margin-bottom:8px">Note / Customer (optional)<input id="k-note" maxlength="200" placeholder="Magaca macmiilka, Telegram, iwm."></label>'
+    +'<div class="km-err" id="k-err"></div>'
+    +'<div class="km-gen-row"><button type="button" class="pbtn" id="k-gen">Generate</button></div>'
+    +'<div id="k-res" class="km-res" style="display:none"></div>'
+  +'</div>'
+
+  +'<div class="km-tools">'
+    +'<input class="srch" id="k-q" placeholder="Search key, @user, note…" autocomplete="off">'
+    +'<button type="button" class="km-ibtn" id="k-selbtn">Select</button>'
+    +'<button type="button" class="km-ibtn" id="k-rfbtn" title="Refresh">\u21bb</button>'
+  +'</div>'
+  +'<div class="km-chips" id="k-chips"></div>'
+  +'<div class="km-bar"><div class="km-bar-l"><span id="k-count">0 keys</span></div><div class="km-bar-r">'
+    +'<button type="button" class="km-mini" id="k-sort">Sort: Newest</button>'
+    +'<button type="button" class="km-mini" id="k-csv">CSV</button>'
+  +'</div></div>'
+  +'<div class="km-bulk" id="k-bulk">'
+    +'<div class="km-bulk-top"><span id="k-sel-cnt">0 selected</span><button type="button" class="km-mini" id="k-sel-all">Select all</button></div>'
+    +'<div class="km-bulk-acts">'
+      +'<button type="button" class="pr" data-b="ext7">+7d</button>'
+      +'<button type="button" class="pr" data-b="ext30">+30d</button>'
+      +'<button type="button" data-b="on">On</button>'
+      +'<button type="button" data-b="off">Off</button>'
+      +'<button type="button" data-b="copy">Copy</button>'
+      +'<button type="button" data-b="csv">CSV</button>'
+      +'<button type="button" class="dg" data-b="del">Delete</button>'
+    +'</div>'
+  +'</div>'
+  +'<div id="k-list"></div>'
+  +'<div class="km-danger">'
+    +'<button type="button" class="sec" id="k-clean">Clean Expired</button>'
+    +'<button type="button" id="k-delall">Delete All</button>'
+  +'</div>';
+
+// Wire events
+$("k-ma").onclick=()=>{K.mode="auto";$("k-ma").classList.add("on");$("k-mc").classList.remove("on");$("k-auto-box").style.display="grid";$("k-cust-box").style.display="none";$("k-err").textContent=""};
+$("k-mc").onclick=()=>{K.mode="custom";$("k-mc").classList.add("on");$("k-ma").classList.remove("on");$("k-auto-box").style.display="none";$("k-cust-box").style.display="block";$("k-err").textContent=""};
+$("k-custom").oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9\-_]/g,"")};
+$("k-pref").oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"")};
+$("k-days").onchange=e=>{$("k-cd-box").classList.toggle("on",e.target.value==="custom")};
 $("k-gen").onclick=genKeys;
 $("k-q").oninput=e=>{K.q=e.target.value.trim().toUpperCase();renderKeys()};
-$("k-list").onclick=e=>{const b=e.target.closest("button");if(b)act(b.dataset.a,b.dataset.id)};
+$("k-rfbtn").onclick=()=>{toast("Refreshing…");loadKeys()};
+$("k-selbtn").onclick=()=>{K.selecting=!K.selecting;if(!K.selecting)K.selected.clear();$("k-selbtn").classList.toggle("on",K.selecting);$("k-selbtn").textContent=K.selecting?"Done":"Select";renderKeys()};
+$("k-sel-all").onclick=()=>{const vis=getFiltered();const allSel=vis.length&&vis.every(r=>K.selected.has(r.id));vis.forEach(r=>{if(allSel)K.selected.delete(r.id);else K.selected.add(r.id)});renderKeys()};
+$("k-chips").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;K.filter=b.dataset.f;renderKeys()};
+$("k-sort").onclick=()=>{
+  const order=[["newest","Sort: Newest"],["expiring","Sort: Expiring"],["devices","Sort: Devices"]];
+  const i=order.findIndex(x=>x[0]===K.sort);const nx=order[(i+1)%order.length];
+  K.sort=nx[0];$("k-sort").textContent=nx[1];renderKeys();
+};
+$("k-csv").onclick=()=>downloadCsv(getFiltered());
+$("k-bulk").onclick=e=>{const b=e.target.closest("[data-b]");if(b)bulkOp(b.dataset.b)};
+$("k-clean").onclick=cleanExpired;
+$("k-delall").onclick=openDeleteAll;
+$("k-list").onclick=async e=>{
+  const b=e.target.closest("button");
+  const card=e.target.closest(".kc");
+  if(!card)return;
+  const id=card.dataset.id;
+  const r=K.rows.find(x=>x.id===id);
+  if(!r)return;
+  if(K.selecting&&!b){
+    if(K.selected.has(id))K.selected.delete(id);else K.selected.add(id);
+    renderKeys();return;
+  }
+  if(!b){openKeySheet(id);return}
+  const a=b.dataset.a;
+  if(a==="copy")return copyKey(r.key);
+  if(a==="open")return openKeySheet(id);
+  if(a==="toggle"){
+    const ns=r.status==="active"?"inactive":"active";
+    try{await patchKey(r,{status:ns},ns==="active"?"Waa la activate gareeyay":"Waa la deactivate gareeyay","Key "+r.key.slice(0,4)+"-**** → "+ns)}
+    catch(err){toast("Khalad: "+err.message)}
+    return;
+  }
+  if(a==="del"){
+    if(!await ask("Ma hubtaa inaad tirtirto "+r.key+"?","Delete"))return;
+    try{
+      const x=await api("/license_keys?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Prefer:"return=minimal"}});
+      if(!x.ok)throw new Error(x.status);
+      K.rows=K.rows.filter(y=>y.id!==id);delete K.devices[id];K.selected.delete(id);
+      toast("Waa la tirtiray");log("Key la tirtiray: "+r.key.slice(0,4)+"-****");afterChange();
+    }catch(err){toast("Khalad: "+err.message)}
+  }
+};
 loadKeys();
 }
+/* ===== /UNIFIED FULL KEY MANAGER JS ===== */
 
 if($("v-referrals")){
 const R={rows:[],users:{}};
@@ -1249,135 +1853,9 @@ sch();setTimeout(run,1200)
 })()}catch(e){console.log(e)}
 /* ===== /APPLE BLUE JS ===== */
 
-/* ===== KEYS X JS ===== */
-(function(){
-function lf(t,root){var a=(root||document).querySelectorAll("*");for(var i=0;i<a.length;i++){var e=a[i];if(!e.children.length&&e.textContent.trim()===t)return e}return null}
-function T(m){try{toast(m)}catch(e){}}
-function close(){["kx-o","ks-o","st-o"].forEach(function(id){var o=document.getElementById(id);if(o)o.remove()})}
-function sheet(h){close();var o=document.createElement("div");o.id="kx-o";o.innerHTML='<div class="kx-s"><div class="kx-g"></div>'+h+'</div>';o.addEventListener("click",function(e){if(e.target===o)close()});document.body.appendChild(o);return o.firstChild}
-function err(el,m){var e=el.querySelector(".kx-e");if(e)e.textContent=m}
-function JH(){return {"Content-Type":"application/json","Prefer":"return=minimal"}}
-function build(sm,key,days,dev){
- var r={},k;for(k in sm){r[k]=sm[k]}
- ["id","created_at","updated_at"].forEach(function(f){delete r[f]});
- var exp=days>0?new Date(Date.now()+days*864e5).toISOString():"2099-12-31T23:59:59.000Z";
- Object.keys(r).forEach(function(f){
-  var v=r[f];
-  if(f==="key"){r[f]=key;return}
-  if(f==="assigned_to"||/hwid|device_id|fingerprint|last_|activated|used_at|ban_|banned/i.test(f)){r[f]=Array.isArray(v)?[]:(typeof v==="boolean"?false:null);return}
-  if(/device/i.test(f)&&/used|count|current|active/i.test(f)&&typeof v==="number"){r[f]=0;return}
-  if(/expir|valid_until|ends/i.test(f)&&(typeof v==="string"||v===null)){r[f]=exp;return}
-  if(/^(days|duration|duration_days|validity)$/i.test(f)&&typeof v==="number"){r[f]=days;return}
-  if(/device|max_dev/i.test(f)&&typeof v==="number"){r[f]=dev;return}
-  if(f==="is_active"||f==="active"){r[f]=true;return}
-  if(f==="status"&&typeof v==="string"){r[f]=/^active$/i.test(v)?v:"active"}
- });
- return r}
-function done(){close();try{refresh()}catch(e){}}
-function custom(){
- var s=sheet('<h3>Custom key</h3><p>Type the key you want.</p><label>Key</label><input id="kx-k" placeholder="ABDI-VIP-0001" autocapitalize="characters" autocomplete="off"><label>Duration</label><select id="kx-d"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option><option value="0">Lifetime</option></select><label>Devices</label><input id="kx-v" type="number" min="1" value="1"><div class="kx-e"></div><button class="kx-b" id="kx-go">Create key</button><button class="kx-b x" id="kx-no">Cancel</button>');
- var inp=s.querySelector("#kx-k");
- inp.addEventListener("input",function(){inp.value=inp.value.toUpperCase().replace(/[^A-Z0-9\-_]/g,"")});
- s.querySelector("#kx-no").onclick=close;
- s.querySelector("#kx-go").onclick=async function(){
-  var b=this,key=inp.value.trim(),days=+s.querySelector("#kx-d").value,dev=Math.max(1,parseInt(s.querySelector("#kx-v").value)||1);
-  if(key.length<4){err(s,"Key-gu waa inuu ugu yaraan 4 xaraf noqdaa");return}
-  b.disabled=true;err(s,"");
-  try{
-   var d=await api("/license_keys?select=key&key=eq."+encodeURIComponent(key));
-   var dj=await d.json();
-   if(Array.isArray(dj)&&dj.length){err(s,"Key-gan hore ayuu u jiray");b.disabled=false;return}
-   var q=await api("/license_keys?select=*&order=created_at.desc&limit=1");
-   var qj=await q.json();
-   if(!Array.isArray(qj)||!qj.length){err(s,"Marka hore hal key ku samee Generate, si qaab-dhismeedka loo ogaado");b.disabled=false;return}
-   var r=await api("/license_keys",{method:"POST",headers:JH(),body:JSON.stringify(build(qj[0],key,days,dev))});
-   if(r.ok){T("Key waa la sameeyay");done()}
-   else{err(s,"Khalad "+r.status+": "+(await r.text()).slice(0,220));b.disabled=false}
-  }catch(e){err(s,String(e).slice(0,200));b.disabled=false}
- }}
-function delall(){
- var s=sheet('<h3>Delete all keys</h3><p id="kx-c">All keys will be deleted permanently.</p><label>Type DELETE to confirm</label><input id="kx-t" placeholder="DELETE" autocapitalize="characters" autocomplete="off"><div class="kx-e"></div><button class="kx-b r" id="kx-go">Delete all</button><button class="kx-b x" id="kx-no">Cancel</button>');
- s.querySelector("#kx-no").onclick=close;
- s.querySelector("#kx-go").onclick=async function(){
-  var b=this;
-  if(s.querySelector("#kx-t").value.trim().toUpperCase()!=="DELETE"){err(s,"Type DELETE");return}
-  b.disabled=true;err(s,"");
-  try{
-   var a=await api("/license_keys?select=*");
-   var aj=await a.json();
-   if(!Array.isArray(aj)){err(s,"Could not load keys");b.disabled=false;return}
-   if(!aj.length){err(s,"No keys");b.disabled=false;return}
-   var r=await api("/license_keys?key=not.is.null",{method:"DELETE",headers:{"Prefer":"return=minimal"}});
-   if(r.ok){T(aj.length+" keys waa la tirtiray");done()}
-   else{err(s,"Khalad "+r.status+": "+(await r.text()).slice(0,220));b.disabled=false}
-  }catch(e){err(s,String(e).slice(0,200));b.disabled=false}
- }}
-function mk(){
- var v=document.getElementById("v-keys");if(!v||document.getElementById("ab-kx"))return;
- var h=lf("Generate keys",v);var c=h&&h.closest(".card");if(!c)return;
- var x=document.createElement("div");x.id="ab-kx";x.className="card";
- x.innerHTML='<button class="kx-d" id="kx-d">Delete all</button>';
- x.querySelector("#kx-d").onclick=delall;
- c.parentNode.insertBefore(x,c.nextSibling)}
-setInterval(mk,1500);setTimeout(mk,800);
-})();
-/* ===== /KEYS X JS ===== */
 
-/* ===== KEYS X2 JS ===== */
-(function(){
-function lf(t,root){var a=(root||document).querySelectorAll("*");for(var i=0;i<a.length;i++){var e=a[i];if(!e.children.length&&e.textContent.trim()===t)return e}return null}
-function T(m){try{toast(m)}catch(e){}}
-function build(sm,key,days,dev){
- var r={},k;for(k in sm){r[k]=sm[k]}
- ["id","created_at","updated_at"].forEach(function(f){delete r[f]});
- var exp=days>0?new Date(Date.now()+days*864e5).toISOString():"2099-12-31T23:59:59.000Z";
- Object.keys(r).forEach(function(f){
-  var v=r[f];
-  if(f==="key"){r[f]=key;return}
-  if(f==="assigned_to"||/hwid|device_id|fingerprint|last_|activated|used_at|ban_|banned/i.test(f)){r[f]=Array.isArray(v)?[]:(typeof v==="boolean"?false:null);return}
-  if(/device/i.test(f)&&/used|count|current|active/i.test(f)&&typeof v==="number"){r[f]=0;return}
-  if(/expir|valid_until|ends/i.test(f)&&(typeof v==="string"||v===null)){r[f]=exp;return}
-  if(/^(days|duration|duration_days|validity)$/i.test(f)&&typeof v==="number"){r[f]=days;return}
-  if(/device|max_dev/i.test(f)&&typeof v==="number"){r[f]=dev;return}
-  if(f==="is_active"||f==="active"){r[f]=true;return}
-  if(f==="status"&&typeof v==="string"){r[f]=/^active$/i.test(v)?v:"active"}
- });
- return r}
-function mk(){
- var v=document.getElementById("v-keys");if(!v||document.getElementById("kx-ck"))return;
- var h=lf("Generate keys",v);var c=h&&h.closest(".card");if(!c)return;
- var ins=c.querySelectorAll("input");if(!ins.length)return;
- var last=ins[ins.length-1];
- var lb=document.createElement("label");lb.id="kx-cl";lb.textContent="Custom key (optional)";
- var inp=document.createElement("input");inp.id="kx-ck";inp.type="text";inp.placeholder="Empty = auto key";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;
- var er=document.createElement("div");er.id="kx-ce";
- last.insertAdjacentElement("afterend",lb);lb.insertAdjacentElement("afterend",inp);inp.insertAdjacentElement("afterend",er)}
-async function make(card,inp,er){
- var key=inp.value.trim();
- var devEl=document.getElementById("k-dev"),qtyEl=document.getElementById("k-qty"),daysEl=document.getElementById("k-days");
- var dev=Math.max(1,parseInt(devEl&&devEl.value)||1),qty=Math.max(1,parseInt(qtyEl&&qtyEl.value)||1);
- var days=daysEl?parseInt(daysEl.value)||0:30;
- er.textContent="";
- if(key.length<3){er.textContent="Key-gu waa inuu ugu yaraan 3 xaraf noqdaa";return}
- qty=1;if(qtyEl)qtyEl.value=1;
- try{
-  var exp=days>0?new Date(Date.now()+days*864e5).toISOString():null;
-  var r=await api("/license_keys",{method:"POST",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({key:key,expires_at:exp,device_limit:dev})});
-  if(r.ok){inp.value="";T("Key waa la sameeyay");try{refresh()}catch(e){}}
-  else{var et=await r.text();er.textContent=/duplicate|unique/i.test(et)?"Key-gan hore ayuu u jiray":"Khalad "+r.status+": "+et.slice(0,200)}
- }catch(e){er.textContent=String(e).slice(0,200)}}
-document.addEventListener("click",function(e){
- var b=e.target.closest&&e.target.closest("button");if(!b)return;
- var inp=document.getElementById("kx-ck");if(!inp)return;
- var card=inp.closest(".card");if(!card||!card.contains(b))return;
- if(b.textContent.trim().toLowerCase()!=="generate")return;
- if(!inp.value.trim())return;
- e.preventDefault();e.stopImmediatePropagation();
- make(card,inp,document.getElementById("kx-ce"))
-},true);
-setInterval(mk,1200);setTimeout(mk,700);
-})();
-/* ===== /KEYS X2 JS ===== */
+
+
 
 /* ===== CONTROL TAB JS ===== */
 (function(){
@@ -1421,7 +1899,7 @@ async function ext(key,days){
   var cur=ex(r,f)||0,nd=new Date(Math.max(Date.now(),cur)+days*864e5);
   var val=String(r[f]).length===10?nd.toISOString().slice(0,10):nd.toISOString(),b={};b[f]=val;
   var res=await api("/license_keys?key=eq."+encodeURIComponent(key),{method:"PATCH",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(b)});
-  if(res.ok){r[f]=val;T("+"+days+" days");render();try{refresh()}catch(e){}}
+  if(res.ok){r[f]=val;T("+"+days+" days");render();try{if(window.abReloadKeys)window.abReloadKeys()}catch(e){}}
   else T("Khalad "+res.status)
  }catch(e){T("Khalad")}
  busy=false}
@@ -1455,66 +1933,7 @@ setInterval(tick,1200);setTimeout(tick,700);
 })();
 /* ===== /CONTROL TAB JS ===== */
 
-/* ===== KEY SHEET JS ===== */
-(function(){
-var busy=false;
-window.abOpenKey=open;
-function T(m){try{toast(m)}catch(e){}}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function close(){var o=document.getElementById("ks-o");if(o){o.classList.add("out");setTimeout(function(){o.remove()},200)}}
-function find(r,re,num){var k=Object.keys(r);for(var i=0;i<k.length;i++){if(re.test(k[i])&&(!num||typeof r[k[i]]==="number"))return k[i]}return null}
-function fd(t){return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
-function act(r){if("is_active" in r)return r.is_active!==false;if(typeof r.status==="string")return /^active$/i.test(r.status);if("active" in r)return r.active!==false;return true}
-function msg(r,EF,DF){
- var l=["🔑 Key-gaaga:",r.key];
- if(EF&&r[EF])l.push("","⏳ Dhacaya: "+fd(r[EF]));
- if(DF&&r[DF])l.push("📱 Devices: "+r[DF]);
- l.push("","Mahadsanid! 🙏");return l.join("\n")}
-function render(r){
- var o=document.getElementById("ks-o");if(!o)return;
- var EF=find(r,/expir|valid_until|ends/i),DF=find(r,/^(devices|max_devices|device_limit|max_dev\w*)$/i,true)||find(r,/device/i,true);
- var now=Date.now(),e=EF&&r[EF]?new Date(r[EF]).getTime():null,gone=e&&e<now,on=act(r);
- var pill=gone?'<span class="ks-p r">Expired</span>':(on?'<span class="ks-p">Active</span>':'<span class="ks-p o">Disabled</span>');
- var rel="";if(e){var n=Math.ceil((e-now)/864e5);rel=n>=0?" ("+n+"d left)":" ("+Math.abs(n)+"d ago)"}
- var rows="";
- if(EF)rows+='<div class="ks-r"><span>Expires</span><b>'+(e?fd(e)+rel:"-")+'</b></div>';
- if(DF)rows+='<div class="ks-r"><span>Devices</span><b>'+esc(r[DF])+'</b></div>';
- if(r.assigned_to)rows+='<div class="ks-r"><span>Assigned to</span><b>'+esc(r.assigned_to)+'</b></div>';
- if(r.created_at)rows+='<div class="ks-r"><span>Created</span><b>'+fd(r.created_at)+'</b></div>';
- o.innerHTML='<div class="ks"><div class="ks-g"></div><div class="ks-k">'+esc(r.key)+'</div>'+pill+'<div class="ks-i">'+rows+'</div>'+
- (EF?'<div class="ks-l">EXTEND</div><div class="ks-x"><button data-d="7">+7d</button><button data-d="30">+30d</button><button data-d="90">+90d</button></div>':'')+
- '<div class="ks-l">MESSAGE</div><textarea id="ks-m">'+esc(msg(r,EF,DF))+'</textarea><div class="ks-b"><button id="ks-c">Copy</button><button class="pr" id="ks-s">Share</button></div></div>';
- o.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){ext(r,EF,+b.getAttribute("data-d"))}});
- o.querySelector("#ks-c").onclick=function(){var t=o.querySelector("#ks-m").value;try{navigator.clipboard.writeText(t).then(function(){T("Waa la koobiyeeyay")},function(){T("Koobi ma suurtagalin")})}catch(x){T("Koobi ma suurtagalin")}};
- o.querySelector("#ks-s").onclick=function(){var t=o.querySelector("#ks-m").value;if(navigator.share){navigator.share({text:t}).catch(function(){})}else{try{navigator.clipboard.writeText(t);T("Waa la koobiyeeyay")}catch(x){}}}}
-async function ext(r,EF,days){
- if(busy||!EF)return;busy=true;
- try{
-  var cur=r[EF]?new Date(r[EF]).getTime():0,nd=new Date(Math.max(Date.now(),cur)+days*864e5);
-  var val=String(r[EF]||"").length===10?nd.toISOString().slice(0,10):nd.toISOString(),b={};b[EF]=val;
-  var res=await api("/license_keys?key=eq."+encodeURIComponent(r.key),{method:"PATCH",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(b)});
-  if(res.ok){r[EF]=val;T("+"+days+" days");render(r);try{refresh()}catch(e){}}else T("Khalad "+res.status)
- }catch(e){T("Khalad")}
- busy=false}
-function keyOf(card){
- var a=card.querySelectorAll("*");
- for(var i=0;i<a.length;i++){var e=a[i];if(e.children.length||e.closest("button"))continue;
-  var t=e.textContent.trim();
-  if(t.length>=4&&t.length<=60&&!/\s/.test(t)&&!/^(active|expired|inactive|disabled|copy|delete|deactivate|activate)$/i.test(t))return t}
- return null}
-async function open(key){
- var o=document.getElementById("ks-o");if(o)o.remove();
- o=document.createElement("div");o.id="ks-o";o.addEventListener("click",function(e){if(e.target===o)close()});document.body.appendChild(o);
- try{
-  var r=await api("/license_keys?select=*&key=eq."+encodeURIComponent(key)+"&limit=1");var j=await r.json();
-  if(Array.isArray(j)&&j.length)render(j[0]);else{close();T("Key lama helin")}
- }catch(e){close();T("Khalad")}}
-document.addEventListener("click",function(e){
- var c=e.target.closest&&e.target.closest("#v-keys .kc, .kc");if(!c)return;
- if(e.target.closest("button,a,input,select,textarea"))return;
- var k=keyOf(c);if(k)open(k)});
-})();
-/* ===== /KEY SHEET JS ===== */
+
 
 /* ===== SEARCH STUDIO JS ===== */
 (function(){
@@ -1593,22 +2012,6 @@ function mkSearch(v){
 var CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function rnd(n){var a=new Uint32Array(n),s="",i;crypto.getRandomValues(a);for(i=0;i<n;i++)s+=CH.charAt(a[i]%CH.length);return s}
 function gk(p){var g=p?[p,rnd(4),rnd(4)]:[rnd(4),rnd(4),rnd(4),rnd(4)];return g.join("-")}
-function build(sm,key,days,dev){
- var r={},k;for(k in sm){r[k]=sm[k]}
- ["id","created_at","updated_at"].forEach(function(f){delete r[f]});
- var exp=days>0?new Date(Date.now()+days*864e5).toISOString():"2099-12-31T23:59:59.000Z";
- Object.keys(r).forEach(function(f){
-  var v=r[f];
-  if(f==="key"){r[f]=key;return}
-  if(f==="assigned_to"||/hwid|device_id|fingerprint|last_|activated|used_at|ban_|banned/i.test(f)){r[f]=Array.isArray(v)?[]:(typeof v==="boolean"?false:null);return}
-  if(/device/i.test(f)&&/used|count|current|active/i.test(f)&&typeof v==="number"){r[f]=0;return}
-  if(/expir|valid_until|ends/i.test(f)&&(typeof v==="string"||v===null)){r[f]=exp;return}
-  if(/^(days|duration|duration_days|validity)$/i.test(f)&&typeof v==="number"){r[f]=days;return}
-  if(/device|max_dev/i.test(f)&&typeof v==="number"){r[f]=dev;return}
-  if(f==="is_active"||f==="active"){r[f]=true;return}
-  if(f==="status"&&typeof v==="string"){r[f]=/^active$/i.test(v)?v:"active"}
- });
- return r}
 function msgText(){var L=LAST;return "\ud83d\udd11 Keys ("+L.keys.length+")\n"+L.keys.join("\n")+"\n\n\u23f3 "+L.days+" days \u00b7 \ud83d\udcf1 "+L.dev+" device"+(L.dev>1?"s":"")}
 function showRes(){
  var c=document.getElementById("sd-r");if(!c||!LAST)return;
@@ -1621,14 +2024,13 @@ async function gen(){
  var days=+document.getElementById("sd-d").value,dev=Math.max(1,parseInt(document.getElementById("sd-v").value)||1),qty=Math.max(1,Math.min(50,parseInt(document.getElementById("sd-q").value)||1));
  e.textContent="";busy=true;go.disabled=true;go.textContent="Generating...";
  try{
-  var q=await api("/license_keys?select=*&order=created_at.desc&limit=1");var qj=await q.json();
-  if(!Array.isArray(qj)||!qj.length){e.textContent="Marka hore hal key caadi ah ku samee Keys, Generate";return}
+  var exp=days>0?new Date(Date.now()+days*864e5).toISOString():null;
   var set={},keys=[];while(keys.length<qty){var k=gk(p);if(!set[k]){set[k]=1;keys.push(k)}}
-  var rows=keys.map(function(k){return build(qj[0],k,days,dev)});
+  var rows=keys.map(function(k){return {key:k,status:"active",expires_at:exp,device_limit:dev,max_devices:dev}});
   var r=await api("/license_keys",{method:"POST",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(rows)});
   if(!r.ok){e.textContent="Khalad "+r.status+": "+(await r.text()).slice(0,200);return}
   LAST={keys:keys,days:days,dev:dev};showRes();T(qty+" keys waa la sameeyay");
-  lt=0;try{refresh()}catch(x){}
+  lt=0;try{if(window.abReloadKeys)window.abReloadKeys()}catch(x){}
  }catch(x){e.textContent=String(x).slice(0,200)}
  finally{busy=false;go.disabled=false;go.textContent="Generate"}}
 function mkStudio(v){
@@ -1828,7 +2230,7 @@ async function cleanSheet(){
     var ch=ks.slice(i,i+40).map(encodeURIComponent).join(",");
     var r=await api("/license_keys?key=in.("+ch+")",{method:"DELETE",headers:{"Prefer":"return=minimal"}});
     if(!r.ok){er.textContent="Khalad "+r.status+": "+(await r.text()).slice(0,160);b.disabled=false;return}}
-   shut();T(ks.length+" keys waa la tirtiray");loadAll();try{refresh()}catch(x){}
+   shut();T(ks.length+" keys waa la tirtiray");loadAll();try{if(window.abReloadKeys)window.abReloadKeys()}catch(x){}
   }catch(x){er.textContent=String(x).slice(0,160);b.disabled=false}}}
 function doA(a,t){
  if(a==="pin"){g("ab_pin","")?pinOff():pinOn("Create Passcode")}
@@ -1993,30 +2395,20 @@ setInterval(tick,1200);setTimeout(tick,700);
 })();
 /* ===== /IOS WIDGETS JS ===== */
 </script><style id="ab-bugfix">body{padding-bottom:130px!important}.kx-s,.ks,.ss{position:relative}.ab-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(120,120,128,.25);color:#fff;font-size:18px;line-height:1;z-index:5}#ab-sx .sx-ch button{padding:9px 13px!important;font-size:14px!important}</style>
-<script id="ab-bugfix-js">(function(){function addX(){document.querySelectorAll(".kx-s,.ks,.ss").forEach(function(sh){if(sh.querySelector(".ab-x"))return;var b=document.createElement("button");b.className="ab-x";b.textContent="\u00d7";b.setAttribute("aria-label","Close");b.onclick=function(){var o=sh.closest("#kx-o,#ks-o,#st-o")||sh.parentNode;if(o)o.remove()};sh.appendChild(b)});var cr=document.getElementById("c-cr"),cl=document.getElementById("c-clr");if(cr&&cl){var empty=!cr.textContent.trim();cl.disabled=empty;cl.style.opacity=empty?.35:1;if(empty&&!cr.dataset.fx){cr.dataset.fx=1;cr.innerHTML='<div class="empty">No crash reports</div>'}}}
+<script id="ab-bugfix-js">(function(){function addX(){document.querySelectorAll(".kx-s,.ss").forEach(function(sh){if(sh.querySelector(".ab-x"))return;var b=document.createElement("button");b.className="ab-x";b.textContent="\u00d7";b.setAttribute("aria-label","Close");b.onclick=function(){var o=sh.closest("#kx-o,#ks-o,#st-o")||sh.parentNode;if(o)o.remove()};sh.appendChild(b)});var cr=document.getElementById("c-cr"),cl=document.getElementById("c-clr");if(cr&&cl){var empty=!cr.textContent.trim();cl.disabled=empty;cl.style.opacity=empty?.35:1;if(empty&&!cr.dataset.fx){cr.dataset.fx=1;cr.innerHTML='<div class="empty">No crash reports</div>'}}}
 new MutationObserver(addX).observe(document.body,{childList:true,subtree:true});addX();setInterval(addX,2000);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){["kx-o","ks-o","st-o"].forEach(function(id){var o=document.getElementById(id);if(o)o.remove()})}});})();</script>
 <style id="ab-feat">.ab-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ab-tools button{padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-weight:600}.ab-tools button.on{background:#0a84ff}.ks .ab-tools button{flex:1}</style>
 <script id="ab-feat-js">(function(){
-function T(m){try{toast(m)}catch(e){alert(m)}}
-function log(a){try{var l=JSON.parse(localStorage.getItem("ab_audit")||"[]");l.unshift({t:new Date().toISOString(),a:a});localStorage.setItem("ab_audit",JSON.stringify(l.slice(0,100)))}catch(e){}}
-async function patch(key,body){var r=await api("/license_keys?key=eq."+encodeURIComponent(key),{method:"PATCH",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);log("key "+key.slice(-4)+" "+Object.keys(body).join(","));try{refresh()}catch(e){}}
-function sheetTools(){document.querySelectorAll(".ks").forEach(function(sh){if(sh.querySelector(".ab-tools"))return;var kEl=sh.querySelector(".ks-k");if(!kEl)return;var key=kEl.textContent.trim();var d=document.createElement("div");d.className="ab-tools";
-d.innerHTML='<button data-a="reset">Reset device</button><button data-a="dev">Edit devices</button><button data-a="exp">Custom expiry</button>';
-d.onclick=async function(e){var b=e.target.closest("button");if(!b)return;try{
-if(b.dataset.a==="reset"){if(!confirm("Reset device for this key?"))return;await patch(key,{assigned_to:null});T("Device reset done")}
-if(b.dataset.a==="dev"){var v=prompt("Max devices:","1");if(!v)return;await patch(key,{device_limit:Math.max(1,parseInt(v)||1)});T("Devices updated")}
-if(b.dataset.a==="exp"){var v2=prompt("Expiry date YYYY-MM-DD:");if(!v2)return;await patch(key,{expires_at:new Date(v2+"T23:59:59").toISOString()});T("Expiry updated")}
-}catch(x){T("Error "+x.message)}};sh.appendChild(d)})}
+function T(m){try{toast(m)}catch(e){}}
 function labels(){document.querySelectorAll("*").forEach(function(e){if(e.children.length)return;var t=e.textContent.trim();
 if(t==="Activity heatmap (7\u00d724)")e.textContent="Activity heatmap (days \u00d7 hours, darker = more)";
 if(t==="Keys status")e.textContent="Keys status (active in centre)"})}
 function audit(){var v=document.getElementById("v-settings");if(!v||document.getElementById("ab-audit"))return;var l=[];try{l=JSON.parse(localStorage.getItem("ab_audit")||"[]")}catch(e){}
 var d=document.createElement("div");d.id="ab-audit";d.className="card";d.innerHTML="<b>Audit log</b>"+(l.length?l.slice(0,20).map(function(x){return '<div style="margin-top:8px;opacity:.75">'+x.t.slice(0,16).replace("T"," ")+" \u00b7 "+x.a+"</div>"}).join(""):'<div style="margin-top:8px;opacity:.6">No actions logged yet</div>');v.appendChild(d)}
-async function expiryWarn(){try{var r=await api("/license_keys?select=key,expires_at,is_active&limit=1000");var j=await r.json();if(!Array.isArray(j))return;var soon=j.filter(function(k){return k.is_active!==false&&k.expires_at&&new Date(k.expires_at)-Date.now()<3*864e5&&new Date(k.expires_at)>Date.now()});if(soon.length)T(soon.length+" key(s) expire within 3 days")}catch(e){}}
-function tick(){sheetTools();labels();audit()}
-new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();setInterval(tick,2500);setTimeout(expiryWarn,4000);
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(b&&/generate|delete|deactivate|activate/i.test(b.textContent))log(b.textContent.trim())},true);
+async function expiryWarn(){try{var r=await api("/license_keys?select=key,expires_at,status&limit=1000");var j=await r.json();if(!Array.isArray(j))return;var soon=j.filter(function(k){return k.status==="active"&&k.expires_at&&new Date(k.expires_at)-Date.now()<3*864e5&&new Date(k.expires_at)>Date.now()});if(soon.length)T(soon.length+" key(s) expire within 3 days")}catch(e){}}
+function tick(){labels();audit()}
+new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();setTimeout(expiryWarn,4000);
 })();</script>
 <script id="ab-deepfix">(function(){
 var MAP={"Wax live user ah ma jiraan hadda.":"No live users right now.","Wax activity ah wali ma jiro.":"No activity yet.","Wax dhacaya 7 maalmood gudahood ma jiraan":"Nothing expiring within 7 days","Key dhacay ma jiro":"No expired keys","Furaha firfircoon":"Active keys","Waxqabadka — 14-kii maalmood":"Activity — last 14 days","7 maalmood":"7 days","14 maalmood":"14 days","30 maalmood":"30 days","Keys dhacaya 7 maalmood gudahood":"Keys expiring within 7 days","Hawlaha 7 maalmood":"Activity, last 7 days","Khalad":"Error","Ma suurtagalin":"Couldn't complete"};
