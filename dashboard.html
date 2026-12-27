@@ -856,12 +856,12 @@ async function genKeys(){
   let body=[];
 
   if(K.mode==="custom"){
-    const key=($("k-custom").value||"").toUpperCase().replace(/[^A-Z0-9\-_]/g,"").trim();
-    if(key.length<8||key.length>40){
-      er.textContent="Key-ga custom-ka ah waa inuu ahaadaa 8 ilaa 40 xaraf (validate_key shardi).";
+    const key=($("k-custom").value||"").trim().replace(/\s+/g," ");
+    if(key.length<3||key.length>64){
+      er.textContent="Key-ga custom-ka ah waa inuu ahaadaa 3 ilaa 64 xaraf.";
       return;
     }
-    if(K.rows.some(r=>r.key.toUpperCase()===key)){
+    if(K.rows.some(r=>r.key.trim().replace(/\s+/g," ").toLowerCase()===key.toLowerCase())){
       er.textContent="Key-gan hore ayuu u jiray.";return;
     }
     body=[{key,status:"active",expires_at:exp,device_limit:dev,max_devices:dev,note}];
@@ -1118,7 +1118,7 @@ $("v-keys").innerHTML=
   '<div class="card km-gen">'
     +'<div class="km-head"><h3>Generate Keys</h3><div class="km-mode"><button type="button" id="k-ma" class="on">Auto</button><button type="button" id="k-mc">Custom</button></div></div>'
     +'<div id="k-auto-box" class="km-grid2"><label class="km-f">Prefix (optional)<input id="k-pref" class="mono" placeholder="ABDI" maxlength="16" autocapitalize="characters" autocomplete="off"></label><label class="km-f">Quantity<input id="k-qty" type="number" min="1" max="50" value="1" inputmode="numeric"></label></div>'
-    +'<div id="k-cust-box" style="display:none;margin-bottom:10px"><label class="km-f">Custom Key (8–40 chars)<input id="k-custom" class="mono" placeholder="ABDI-VIP-2026" maxlength="40" autocapitalize="characters" autocomplete="off" spellcheck="false"></label></div>'
+    +'<div id="k-cust-box" style="display:none;margin-bottom:10px"><label class="km-f">Custom Key (3–64 chars)<input id="k-custom" class="mono" placeholder="Abdi manka" maxlength="64" autocomplete="off" spellcheck="false"></label></div>'
     +'<div class="km-grid2">'
       +'<label class="km-f">Duration<select id="k-days"><option value="1">1 day</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option><option value="0">Lifetime</option><option value="custom">Custom days…</option></select></label>'
       +'<label class="km-f">Devices<input id="k-dev" type="number" min="1" max="100" value="1" inputmode="numeric"></label>'
@@ -1161,7 +1161,7 @@ $("v-keys").innerHTML=
 // Wire events
 $("k-ma").onclick=()=>{K.mode="auto";$("k-ma").classList.add("on");$("k-mc").classList.remove("on");$("k-auto-box").style.display="grid";$("k-cust-box").style.display="none";$("k-err").textContent=""};
 $("k-mc").onclick=()=>{K.mode="custom";$("k-mc").classList.add("on");$("k-ma").classList.remove("on");$("k-auto-box").style.display="none";$("k-cust-box").style.display="block";$("k-err").textContent=""};
-$("k-custom").oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9\-_]/g,"")};
+$("k-custom").oninput=()=>{};
 $("k-pref").oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"")};
 $("k-days").onchange=e=>{$("k-cd-box").classList.toggle("on",e.target.value==="custom")};
 $("k-gen").onclick=genKeys;
