@@ -343,6 +343,22 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#0a8
 #kx-o{z-index:99999}
 #ks-o.out{opacity:0}
 #kx-o .kx-s,#ks-o .ks{position:relative;width:100%;max-width:540px;max-height:92vh;overflow:auto;background:#1c1c1e;border-radius:30px 30px 0 0;border:1px solid rgba(255,255,255,.11);border-bottom:none;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 26px);animation:ksUp .3s cubic-bezier(.2,.8,.2,1);box-sizing:border-box}
+#ks-o .ks{padding:0!important;display:flex;flex-direction:column;overflow:hidden}
+#ks-o .ks-hdr{position:sticky;top:0;z-index:10;background:rgba(28,28,30,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:10px 18px 12px;border-bottom:.5px solid rgba(255,255,255,.08);flex:none}
+#ks-o .ks-hdr .ks-xbtn{position:absolute;top:14px;right:16px;width:34px;height:34px;padding:0;border-radius:50%;border:0;background:rgba(120,120,128,.32);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:11}
+#ks-o .ks-hdr .ks-xbtn:active{transform:scale(.92)}
+#ks-o .ks-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 28px)}
+#ks-o .ks-sh-tg{width:100%;display:flex;align-items:center;justify-content:space-between;background:none!important;padding:2px 0!important;border-radius:0!important;color:#fff!important;font-size:13px!important;font-weight:700!important;letter-spacing:.04em;text-transform:uppercase}
+#ks-o .ks-sh-tg span:first-child{color:rgba(235,235,245,.68)}
+#ks-o .ks-sh-tg span:last-child{color:#64d2ff;font-size:14px}
+#ks-o .ks-sh-box{margin-top:10px}
+#ks-o .ks-lang{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px;gap:2px;margin-bottom:8px}
+#ks-o .ks-lang button{padding:5px 12px!important;font-size:12px!important;background:none!important;color:var(--m)!important}
+#ks-o .ks-lang button.on{background:rgba(255,255,255,.2)!important;color:#fff!important}
+#ks-o .ks-sh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+#ks-o .ks-sh-grid button{padding:10px 4px!important;font-size:12px!important}
+#ks-o .ks-sh-grid button.wa{background:rgba(37,211,102,.2)!important;color:#25d366!important}
+#ks-o .ks-sh-grid button.tg{background:rgba(42,171,238,.2)!important;color:#2aabee!important}
 @keyframes ksUp{from{transform:translateY(100%)}to{transform:none}}
 #kx-o .kx-g,#ks-o .ks-g{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:4px auto 14px}
 #ks-o .ks-k{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:20px;font-weight:700;color:#fff;letter-spacing:.03em;word-break:break-all;padding-right:38px}
@@ -896,7 +912,16 @@ async function genKeys(){
   b.disabled=false;b.textContent="Generate";
 }
 
-function shareMsg(r){
+function shareMsg(r,lang){
+  lang=lang||localStorage.getItem("ab_share_lang")||"so";
+  if(lang==="en"){
+    const l=["\ud83d\udd11 Your Key:",r.key];
+    l.push("","\u23f3 Expires: "+(r.expires_at?fmtDate(r.expires_at):"Lifetime"));
+    l.push("\ud83d\udcf1 Devices: "+devLimit(r));
+    if(r.note)l.push("\ud83d\udcdd "+r.note);
+    l.push("","Thank you! \ud83d\ude4f");
+    return l.join("\n");
+  }
   const l=["\ud83d\udd11 Key-gaaga:",r.key];
   l.push("","\u23f3 Muddo: "+(r.expires_at?fmtDate(r.expires_at):"Lifetime"));
   l.push("\ud83d\udcf1 Devices: "+devLimit(r));
@@ -914,19 +939,37 @@ async function patchKey(r,patch,msg,logMsg){
   afterChange();
 }
 
+let ksPopWired=false,ksHistActive=false;
+function removeKeySheet(fromPop){
+  const o=$("ks-o");if(!o)return;
+  o.classList.add("out");setTimeout(()=>o.remove(),180);
+  if(ksHistActive){
+    ksHistActive=false;
+    if(!fromPop&&history.state&&history.state.abKeySheet){try{history.back()}catch(e){}}
+  }
+}
+if(!ksPopWired){
+  ksPopWired=true;
+  window.addEventListener("popstate",()=>{if(ksHistActive&&$("ks-o"))removeKeySheet(true)});
+}
+
 async function openKeySheet(keyOrId){
   closeModals();
   const o=document.createElement("div");o.id="ks-o";
-  o.innerHTML='<div class="ks"><div class="ks-g"></div><div class="ks-empty">Loading…</div></div>';
-  o.onclick=e=>{if(e.target===o){o.classList.add("out");setTimeout(()=>o.remove(),180)}};
+  o.innerHTML='<div class="ks"><div class="ks-hdr"><div class="ks-g"></div><button type="button" class="ks-xbtn" id="ks-lx" aria-label="Close">\u00d7</button><div class="ks-k" style="opacity:.6">Loading…</div></div><div class="ks-body"><div class="ks-empty">Loading…</div></div></div>';
+  o.onclick=e=>{if(e.target===o)removeKeySheet(false)};
   document.body.appendChild(o);
+  if($("ks-lx"))$("ks-lx").onclick=()=>removeKeySheet(false);
+  try{history.pushState({abKeySheet:true},"");ksHistActive=true}catch(e){}
+  let shareOpen=false;
+  let shareLang=localStorage.getItem("ab_share_lang")||"so";
 
   try{
     let r=K.rows.find(x=>x.id===keyOrId||x.key===keyOrId);
     if(!r){
       const q=await api("/license_keys?select=*&key=eq."+encodeURIComponent(keyOrId)+"&limit=1");
       const j=await q.json();
-      if(!Array.isArray(j)||!j.length){o.remove();toast("Key lama helin");return}
+      if(!Array.isArray(j)||!j.length){removeKeySheet(false);toast("Key lama helin");return}
       r=j[0];
     }
     // Always fetch fresh devices & ensure users loaded
@@ -939,16 +982,22 @@ async function openKeySheet(keyOrId){
 
     const renderSheet=()=>{
       if(!$("ks-o"))return;
+      const bodyEl=o.querySelector(".ks-body");
+      const prevScroll=bodyEl?bodyEl.scrollTop:0;
       const s=keyState(r),devs=K.devices[r.id]||[],lim=devLimit(r),un=unameOf(r.assigned_to);
       const pill=s==="expired"?'<span class="ks-p r">Expired</span>':(s==="active"?'<span class="ks-p">Active</span>':'<span class="ks-p o">Disabled</span>');
       const dval=r.expires_at?new Date(r.expires_at).toISOString().slice(0,10):"";
       const uOpts='<option value="">— Unassigned —</option>'+K.users.map(u=>'<option value="'+u.id+'"'+(r.assigned_to===u.id?" selected":"")+'>@'+esc(u.username)+(u.status!=="active"?" ("+u.status+")":"")+'</option>').join("");
       const devHtml=devs.length?devs.map(d=>'<div class="ks-dev"><div class="ks-dev-i"><b>'+esc(d.device_id)+'</b><span>First: '+fmtShort(d.first_seen)+' \u00b7 Last: '+fmtShort(d.last_seen)+'</span></div><button type="button" data-rmdev="'+d.id+'">Remove</button></div>').join(""):'<div class="ks-empty">Wali wax device ah laguma isticmaalin.</div>';
 
-      o.innerHTML='<div class="ks"><div class="ks-g"></div>'
-        +'<button type="button" class="ab-x" id="ks-x" aria-label="Close">\u00d7</button>'
+      o.innerHTML='<div class="ks">'
+        +'<div class="ks-hdr"><div class="ks-g"></div>'
+        +'<button type="button" class="ks-xbtn" id="ks-x" aria-label="Close">\u00d7</button>'
         +'<div class="ks-k">'+esc(r.key)+'</div>'
-        +'<div class="ks-pills">'+pill+'<span class="km-pill">'+esc(relExp(r))+'</span><span class="km-pill">'+devs.length+'/'+lim+' devices</span>'+(un?'<span class="km-pill u">@'+esc(un)+'</span>':"")+'</div>'
+        +'<div class="ks-pills" style="margin-bottom:0">'+pill+'<span class="km-pill">'+esc(relExp(r))+'</span><span class="km-pill">'+devs.length+'/'+lim+' dev</span>'+(un?'<span class="km-pill u">@'+esc(un)+'</span>':"")+'</div>'
+        +'</div>'
+
+        +'<div class="ks-body">'
         +'<div class="ks-b" style="margin:0 0 12px"><button type="button" id="ks-cpkey">Copy Key</button><button type="button" id="ks-tog" class="'+(r.status==="active"?"dg":"pr")+'">'+(r.status==="active"?"Deactivate":"Activate")+'</button></div>'
 
         +'<div class="ks-sec"><div class="ks-l"><span>Expiry & Duration</span><span>'+esc(fmtDate(r.expires_at))+'</span></div>'
@@ -964,15 +1013,27 @@ async function openKeySheet(keyOrId){
         +'<div class="ks-row" style="margin-bottom:8px"><select id="ks-usr">'+uOpts+'</select><button type="button" class="pr" id="ks-su" style="flex:none;padding:0 16px">Assign</button></div>'
         +'<div class="ks-row"><input type="text" id="ks-note" maxlength="200" placeholder="Note / magaca macmiilka…" value="'+esc(r.note||"")+'"><button type="button" class="pr" id="ks-sn" style="flex:none;padding:0 16px">Save</button></div></div>'
 
-        +'<div class="ks-sec"><div class="ks-l">Share Message</div>'
-        +'<textarea id="ks-msg">'+esc(shareMsg(r))+'</textarea>'
-        +'<div class="ks-b"><button type="button" id="ks-mc">Copy</button><button type="button" class="pr" id="ks-ms">Share</button></div></div>'
+        +'<div class="ks-sec">'
+        +'<button type="button" class="ks-sh-tg" id="ks-sh-tg"><span>Share Key</span><span>'+(shareOpen?"Hide \u25b4":"Open \u25be")+'</span></button>'
+        +(shareOpen?'<div class="ks-sh-box">'
+          +'<div class="ks-lang"><button type="button" data-sl="so" class="'+(shareLang==="so"?"on":"")+'">SO</button><button type="button" data-sl="en" class="'+(shareLang==="en"?"on":"")+'">EN</button></div>'
+          +'<textarea id="ks-msg">'+esc(shareMsg(r,shareLang))+'</textarea>'
+          +'<div class="ks-sh-grid">'
+            +'<button type="button" id="ks-mc">Copy</button>'
+            +'<button type="button" class="wa" id="ks-wa">WhatsApp</button>'
+            +'<button type="button" class="tg" id="ks-tg">Telegram</button>'
+            +'<button type="button" class="pr" id="ks-ms">Share</button>'
+          +'</div></div>':"")
+        +'</div>'
 
         +'<button type="button" class="dg" id="ks-del" style="width:100%;padding:13px">Delete Key Permanently</button>'
-        +'</div>';
+        +'</div></div>';
 
-      const shut=()=>{o.classList.add("out");setTimeout(()=>o.remove(),180)};
+      const nb=o.querySelector(".ks-body");if(nb&&prevScroll)nb.scrollTop=prevScroll;
+      const shut=()=>removeKeySheet(false);
       $("ks-x").onclick=shut;
+      $("ks-sh-tg").onclick=()=>{shareOpen=!shareOpen;renderSheet()};
+      o.querySelectorAll("[data-sl]").forEach(b=>b.onclick=()=>{shareLang=b.dataset.sl;try{localStorage.setItem("ab_share_lang",shareLang)}catch(e){}renderSheet()});
       $("ks-cpkey").onclick=()=>copyKey(r.key);
       $("ks-tog").onclick=async()=>{
         const ns=r.status==="active"?"inactive":"active";
@@ -1024,8 +1085,10 @@ async function openKeySheet(keyOrId){
         const nv=($("ks-note").value||"").trim()||null;
         try{await patchKey(r,{note:nv},"Note waa la kaydiyay");renderSheet()}catch(e){toast("Khalad: "+e.message)}
       };
-      $("ks-mc").onclick=()=>copyKey($("ks-msg").value);
-      $("ks-ms").onclick=()=>{const t=$("ks-msg").value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyKey(t)};
+      if($("ks-mc"))$("ks-mc").onclick=()=>copyKey($("ks-msg").value);
+      if($("ks-wa"))$("ks-wa").onclick=()=>{window.open("https://wa.me/?text="+encodeURIComponent($("ks-msg").value),"_blank")};
+      if($("ks-tg"))$("ks-tg").onclick=()=>{window.open("https://t.me/share/url?url=%20&text="+encodeURIComponent($("ks-msg").value),"_blank")};
+      if($("ks-ms"))$("ks-ms").onclick=()=>{const t=$("ks-msg").value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyKey(t)};
       $("ks-del").onclick=async()=>{
         if(!await ask("Ma hubtaa inaad si joogto ah u tirtirto "+r.key+"?","Delete"))return;
         try{
@@ -1037,7 +1100,7 @@ async function openKeySheet(keyOrId){
       };
     };
     renderSheet();
-  }catch(e){o.remove();toast("Khalad: key lama furin")}
+  }catch(e){removeKeySheet(false);toast("Khalad: key lama furin")}
 }
 window.abOpenKey=openKeySheet;
 
